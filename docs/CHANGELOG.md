@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Validate skills on Linux, macOS, and Windows with one Python command. Manifest versions are
+  compared regardless of JSON formatting, and invalid manifests identify the affected file.
+
 ## [0.5.0](https://github.com/Duby67/AgentFleex/releases/tag/0.5.0)
 
 - Repository audits compare relevant templates with existing settings and apply agreed updates.

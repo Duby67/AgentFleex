@@ -67,12 +67,7 @@ jobs:
       - name: Tests
         run: uv run --locked --no-dev python -m unittest discover -s tests -v
       - name: Skill checks
-        if: runner.os != 'Windows'
-        run: bash skills/fleex-skills/scripts/check.sh
-      - name: Skill checks
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: ./skills/fleex-skills/scripts/check.ps1
+        run: uv run --locked --no-dev python skills/fleex-skills/scripts/check.py
 
   lint:
     if: github.base_ref == 'develop'

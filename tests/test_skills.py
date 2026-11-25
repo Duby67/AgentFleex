@@ -1,10 +1,9 @@
-"""Always-loaded context budget, and check.sh and check.ps1 on small repositories."""
+"""Always-loaded context budget and skill validation on small repositories."""
 
 from __future__ import annotations
 
-import os
-import shutil
 import subprocess
+import sys
 import tempfile
 import textwrap
 import unittest
@@ -54,9 +53,7 @@ class BudgetTest(unittest.TestCase):
         )
 
 
-# Windows runs check.ps1 alone: its bash may be WSL, outside the checkout.
-@unittest.skipIf(os.name == "nt", "check.sh runs on POSIX systems")
-class CheckScriptsTest(unittest.TestCase):
+class ValidatorTest(unittest.TestCase):
     def repository(self, files: dict[str, str]) -> Path:
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -68,19 +65,19 @@ class CheckScriptsTest(unittest.TestCase):
             path.write_bytes(textwrap.dedent(text).encode("utf-8"))
         return root
 
-    def run_check(self, shell: str, root: Path) -> tuple[int, str, list[str]]:
-        if shell == "bash":
-            command = ["bash", str(SCRIPTS / "check.sh")]
-        else:
-            command = ["pwsh", "-NoProfile", "-File", str(SCRIPTS / "check.ps1")]
+    def run_check(self, root: Path) -> tuple[int, str, list[str]]:
         run = subprocess.run(
-            command, cwd=root, capture_output=True, text=True, encoding="utf-8", check=False
+            [sys.executable, str(SCRIPTS / "check.py")],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
         )
         return run.returncode, run.stdout.strip(), sorted(run.stderr.splitlines())
 
-    @unittest.skipUnless(shutil.which("bash"), "needs bash")
-    def test_check_sh_reports_each_error(self) -> None:
-        code, _, errors = self.run_check("bash", self.repository(BROKEN))
+    def test_reports_each_error(self) -> None:
+        code, _, errors = self.run_check(self.repository(BROKEN))
         self.assertEqual(code, 1)
         expected = [
             "AGENTS.md: unknown skill reference $fleex-nope",
@@ -92,14 +89,41 @@ class CheckScriptsTest(unittest.TestCase):
         ]
         self.assertEqual(errors, expected)
         clean = {name: text for name, text in BROKEN.items() if name.startswith("skills/good/")}
-        self.assertEqual(self.run_check("bash", self.repository(clean)), (0, "check: ok", []))
+        self.assertEqual(self.run_check(self.repository(clean)), (0, "check: ok", []))
 
-    @unittest.skipUnless(shutil.which("bash") and shutil.which("pwsh"), "needs bash and pwsh")
-    def test_check_ps1_matches_check_sh(self) -> None:
-        clean = {name: text for name, text in BROKEN.items() if name.startswith("skills/good/")}
-        for files in (BROKEN, clean):
-            root = self.repository(files)
-            self.assertEqual(self.run_check("pwsh", root), self.run_check("bash", root))
+    def test_compact_json_manifest_versions_must_match(self) -> None:
+        root = self.repository(
+            {
+                ".claude-plugin/plugin.json": '{"name":"test","version":"1.0.0"}',
+                ".codex-plugin/plugin.json": '{"version":"2.0.0","name":"test"}',
+            }
+        )
+        self.assertEqual(
+            self.run_check(root),
+            (1, "", [".codex-plugin/plugin.json: version must match .claude-plugin/plugin.json"]),
+        )
+        (root / ".codex-plugin/plugin.json").write_text('{"version":"1.0.0"}', encoding="utf-8")
+        self.assertEqual(self.run_check(root), (0, "check: ok", []))
+
+    def test_invalid_manifest_reports_path(self) -> None:
+        for contents, message in (
+            ("{", "cannot read JSON manifest"),
+            ("[]", "manifest must be a JSON object with a nonempty string"),
+            ('{"version":42}', "manifest must be a JSON object with a nonempty string"),
+            ("{}", "manifest must be a JSON object with a nonempty string"),
+        ):
+            with self.subTest(contents=contents):
+                root = self.repository({".claude-plugin/plugin.json": contents})
+                code, stdout, errors = self.run_check(root)
+                self.assertEqual((code, stdout, len(errors)), (1, "", 1))
+                self.assertTrue(errors[0].startswith(f".claude-plugin/plugin.json: {message}"))
+
+    def test_checks_links_in_non_ascii_filenames(self) -> None:
+        root = self.repository({"docs/справка.md": "[Guide](missing.md)"})
+        self.assertEqual(
+            self.run_check(root),
+            (1, "", ["docs/справка.md: broken link missing.md"]),
+        )
 
 
 if __name__ == "__main__":
