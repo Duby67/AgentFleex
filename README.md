@@ -1,5 +1,8 @@
 # AgentFleex
 
+<!-- markdownlint-disable-next-line MD033 -->
+<img src=".claude-plugin/icon.png" alt="AgentFleex bot" width="128">
+
 AgentFleex helps Claude Code and Codex agents navigate code and maintain repository rules, skills,
 documentation, checks, and release workflows.
 
@@ -42,73 +45,29 @@ codex plugin add agentfleex@agentfleex
 
 ## Skills
 
-Both clients find a skill by its `description`, which goes into every request; the body and its
-references are read only when the skill is used. Skills marked explicit run only as
-`$<skill>` (Codex) or `/<skill>` (Claude Code), so their descriptions cost no context.
+Invoke the repository setup skill with `$fleex-repo` in Codex or `/fleex-repo` in Claude Code.
 
 | Skill | Owns | Invocation |
 | --- | --- | --- |
-| [fleex-agents](./skills/fleex-agents/SKILL.md) | `AGENTS.md`, `.claude/CLAUDE.md`, and the [catalog of shared rules](./skills/fleex-agents/references/rules.md) | automatic |
+| [fleex-agents](./skills/fleex-agents/SKILL.md) | Repository instructions for agents | automatic |
 | [fleex-skills](./skills/fleex-skills/SKILL.md) | Shared skill discovery and wiring across clients | automatic |
-| [fleex-docs](./skills/fleex-docs/SKILL.md) | Human docs and the [backlog](./skills/fleex-docs/references/todo.md) | automatic |
+| [fleex-docs](./skills/fleex-docs/SKILL.md) | Human-facing documentation | automatic |
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
-| [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
+| [fleex-index](./skills/fleex-index/SKILL.md) | Code and Markdown navigation | automatic |
 | [fleex-repo](./skills/fleex-repo/SKILL.md) | Audit and setup of Git and GitHub files and settings, and the release mechanism | explicit |
-
-Use the project's configured checks at the pre-commit and CI checkpoints.
-
-## Layout for repositories configured by AgentFleex
-
-| Path | Purpose |
-| --- | --- |
-| `AGENTS.md` | The single rules file and the only entry point; Codex reads it natively |
-| `.claude/CLAUDE.md` | Claude Code only: one line, `@../AGENTS.md`, imports the same file |
-| `skills/` | Project skills, when they exist; `.agents/skills` and `.claude/skills` are relative symlinks to it, only for agents in use |
-| Repository root | Keep tool-required files at the root. Choose a license if the project needs one. |
-| `docs/` | Human documentation, with security and contributing guides as needed. |
-| `.github/` | GitHub workflows and concise issue and PR templates tailored to the project. |
-
-Agent directories (`.claude/`, `.cursor/`) are created only for agents in use and ignored by Git;
-required plugin distribution metadata stays tracked through an explicit exception. Shared `fleex-*`
-skills come from the plugin and are not copied into the repository.
-
-Write documentation in English. Add a security policy for a public project when the request covers
-public maintenance or vulnerability reporting. Add a contributing guide when the request covers
-collaboration by multiple contributors. Configure Dependabot only by explicit request.
-
-## Branches and releases
-
-AgentFleex uses `develop` as the working branch and `main` for releases. Pull requests into
-`develop` are squash-merged. Pre-commit gates the test matrix on these pull requests.
-Releases merge from `develop` into `main` with a merge commit.
-
-Every merge into `main` is a release with a new Semantic Versioning version: CI checks the version
-and changelogs, tags the version, and publishes a GitHub release with notes from
-`docs/CHANGELOG.md`.
 
 ## Hooks
 
-The plugin ships only a `PreToolUse` hook matching Claude Code's `Read` tool. The first whole read
-of a file over 400 lines is denied with its fleex-index outline; repeating the read allows the
-whole file. Ranged reads and short or binary files pass through. Line counting uses bounded
-buffers, and atomic markers prevent repeated denials when reads run concurrently.
-
-Hooks need `python3` or `python` on `PATH` and `CLAUDE_PLUGIN_DATA` or `PLUGIN_DATA` pointing to
-a private plugin data directory. There is no shared temporary-directory fallback. Codex must trust
-plugin hooks in `/hooks`, but this matcher does not intercept shell commands or other read tools.
-
-## Saving tokens
-
-The main cost is what goes into every request: `AGENTS.md` and skill descriptions. `AGENTS.md`
-holds only what every task needs and the agent cannot infer; rare tasks live in skill references
-or in explicit skills; every fact lives in one place, and everything else links to it. Rules once
-written into a repository's `AGENTS.md` belong to its owner and are not synced with the catalog.
+On the first whole-file read of a text file over 400 lines, Claude Code's `Read` hook returns an
+outline when one is available. Repeat the read to get the whole file. The hook needs Python on
+`PATH` and a private plugin data directory supplied by the client.
 
 ## Contributing
 
-Development setup, checks, branches, pull requests, and releases:
-[CONTRIBUTING.md](docs/CONTRIBUTING.md). Security reports: [SECURITY.md](docs/SECURITY.md).
-Licensed under [MIT](./LICENSE).
+- [Development setup, checks, and pull requests](docs/CONTRIBUTING.md)
+- [Release process](docs/RELEASING.md)
+- [Security reporting](docs/SECURITY.md)
+- [MIT license](LICENSE)
 
 ## References
 
