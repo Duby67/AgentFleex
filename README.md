@@ -3,7 +3,7 @@
 <!-- markdownlint-disable-next-line MD033 -->
 <img src=".claude-plugin/icon.png" alt="AgentFleex bot" width="128">
 
-AgentFleex helps Claude Code and Codex agents navigate code and maintain repository rules, skills,
+AgentFleex helps agents navigate code and maintain repository rules, skills,
 documentation, checks, and release workflows.
 
 ## Philosophy
@@ -24,8 +24,8 @@ across projects and choose files and workflows for each project's needs.
 | Area | Role |
 | --- | --- |
 | Project | The repository's own rules, configuration, and documentation, including `AGENTS.md`, `README.md`, and `docs/`. |
-| Tests and benchmarks | Tests in `tests/` verify behavior. Future benchmarks will measure how features affect agent work, including token consumption and action counts. |
-| Plugin | The repository's main product for Claude Code and Codex, with its skills in `skills/`, hooks in `hooks/`, and client distribution metadata. |
+| Tests and benchmarks | Tests in `tests/` verify behavior. The [benchmark guide](benchmarks/README.md) covers measuring agent performance. |
+| Plugin | The repository's main product, with shared skills in `skills/`, hooks in `hooks/`, and client distribution metadata. |
 
 ## Installation
 
