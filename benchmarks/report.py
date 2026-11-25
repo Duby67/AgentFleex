@@ -39,6 +39,7 @@ def hook_report(result: Row) -> str:
         raise ValueError("hook replay contains no cases")
     rows = []
     whole_rows = []
+    seen_files = set()
     for case in cases:
         timings = case["median_seconds"]
         whole = case["whole_bytes"]
@@ -48,37 +49,47 @@ def hook_report(result: Row) -> str:
         rows.append(
             [
                 case["scale"],
+                case.get("position", "—"),
                 str(case["tracked_files"]),
                 str(case["file_lines"]),
                 case["symbol"],
                 *comparison(whole, with_hook),
                 display(direct_range),
-                "Yes" if covered else "No",
+                case.get("diagnosis", "Covered" if covered else "Not covered"),
                 str(case["hook_read_calls"]),
                 display(timings["hook"] * 1000),
             ]
         )
-        whole_rows.append(
-            [
-                case["scale"],
-                *comparison(whole, case["whole_with_hook_bytes"]),
-                str(case["whole_with_hook_calls"]),
-                display(timings["whole"] * 1000),
-                display(timings["whole_with_hook"] * 1000),
-            ]
-        )
+        file_key = (case["scale"], case["file"])
+        if file_key not in seen_files:
+            seen_files.add(file_key)
+            whole_rows.append(
+                [
+                    case["scale"],
+                    *comparison(whole, case["whole_with_hook_bytes"]),
+                    str(case["whole_with_hook_calls"]),
+                    display(timings["whole"] * 1000),
+                    display(timings["whole_with_hook"] * 1000),
+                ]
+            )
     covered_count = sum(case["outline_covers_symbol"] for case in cases)
     savings = sum(case["hook_payload_bytes"] < case["whole_bytes"] for case in cases)
+    extra_reads = sum(case["hook_read_calls"] > 1 for case in cases)
+    omitted = sum(case.get("diagnosis") == "Symbol omitted from the hook outline" for case in cases)
     return "\n\n".join(
         [
             "# Read hook replay",
-            f"{result['repeats']} repeats per case. The outline covered the target in "
-            f"**{covered_count}/{len(cases)}** cases and reduced payload in "
-            f"**{savings}/{len(cases)}** cases.",
+            f"Samples per case: {result['repeats']}. The hook reduced payload in "
+            f"**{savings}/{len(cases)}** symbol searches and added a read in "
+            f"**{extra_reads}/{len(cases)}**. The outline covered **{covered_count}/{len(cases)}** "
+            f"targets. The full index found **{omitted}** omissions.",
+            "The replay shows when the hook can pay off. Keep or remove it based on paired agent "
+            "runs that check task success and tokens per success on a representative workload.",
             "## Locate a symbol",
             table(
                 [
                     "Scale",
+                    "Position",
                     "Repo files",
                     "Lines",
                     "Symbol",
@@ -86,7 +97,7 @@ def hook_report(result: Row) -> str:
                     "Hook bytes",
                     "Change",
                     "Known range bytes",
-                    "Covered",
+                    "Diagnosis",
                     "Hook reads",
                     "Hook median ms",
                 ],
@@ -129,39 +140,46 @@ def success(summary: Row) -> str:
 
 def agent_report(result: Row) -> str:
     cases = result["by_case"]
-    variants = ("baseline", "skills")
+    treatment = result.get("comparison_variant", "skills")
+    is_hook = treatment == "hook"
+    treatment_label = "With hook" if is_hook else "With skills"
+    variants = ("baseline", treatment)
     attempts = {
         variant: [row for row in result["attempts"] if row["variant"] == variant]
         for variant in variants
     }
     if not cases or not all(attempts.values()):
         raise ValueError("agent report requires cases and attempts for both variants")
-    baseline, skills = (result["summary"][variant] for variant in variants)
+    baseline, candidate = (result["summary"][variant] for variant in variants)
+    before = baseline["tokens_per_success"]
+    after = candidate["tokens_per_success"]
+    hook_fired = is_hook and any(row["hook_denials"] for row in attempts[treatment])
     regressions = [
         name
         for name, pair in cases.items()
-        if pair["skills"]["success_percent"] < pair["baseline"]["success_percent"]
+        if pair[treatment]["success_percent"] < pair["baseline"]["success_percent"]
     ]
     unmatched = any(
-        pair["skills"]["attempts"] != pair["baseline"]["attempts"] for pair in cases.values()
+        pair[treatment]["attempts"] != pair["baseline"]["attempts"] for pair in cases.values()
     )
     if unmatched:
         verdict = "Samples have different attempt counts. Treat the totals as descriptive."
+    elif is_hook and any(row["error"] for row in result["attempts"]):
+        verdict = "Hook benefit is inconclusive. At least one attempt had an execution error."
     elif regressions:
         verdict = f"Success fell in {', '.join(regressions)}. Efficiency does not offset that drop."
-    elif baseline["tokens_per_success"] is None or skills["tokens_per_success"] is None:
+    elif is_hook and not hook_fired:
+        verdict = "Hook benefit is inconclusive. No Read denial was observed."
+    elif before is None or after is None:
         verdict = "Tokens per success are unavailable for at least one variant."
     else:
-        change = percent_change(baseline["tokens_per_success"], skills["tokens_per_success"])
+        change = percent_change(before, after)
         verdict = f"No case lost success in this sample. Tokens per success changed by {change}."
 
-    metrics = [["Success", success(baseline), success(skills), "—"]]
-    metrics.append(
-        [
-            "Tokens per success",
-            *comparison(baseline["tokens_per_success"], skills["tokens_per_success"]),
-        ]
-    )
+    metrics = [
+        ["Success", success(baseline), success(candidate), "—"],
+        ["Tokens per success", *comparison(before, after)],
+    ]
     for label, values in (
         ("Input tokens", [total_metric(rows, "input_tokens") for rows in attempts.values()]),
         (
@@ -186,35 +204,46 @@ def agent_report(result: Row) -> str:
     ):
         metrics.append([label, *comparison(*values)])
 
-    case_rows = [
-        [
+    case_rows = []
+    headers = [
+        "Case",
+        "Baseline success",
+        f"{treatment_label} success",
+        "Baseline E",
+        "E",
+        "E change",
+    ]
+    if is_hook:
+        headers += ["Baseline reads", "Hook reads", "Denials", "Errors"]
+    for name, pair in cases.items():
+        row = [
             name,
             success(pair["baseline"]),
-            success(pair["skills"]),
+            success(pair[treatment]),
             *comparison(
-                pair["baseline"]["tokens_per_success"], pair["skills"]["tokens_per_success"]
+                pair["baseline"]["tokens_per_success"], pair[treatment]["tokens_per_success"]
             ),
         ]
-        for name, pair in cases.items()
-    ]
+        if is_hook:
+            baseline_rows, candidate_rows = (
+                [attempt for attempt in attempts[variant] if attempt["case"] == name]
+                for variant in variants
+            )
+            row += [
+                str(sum(attempt["read_calls"] for attempt in baseline_rows)),
+                str(sum(attempt["read_calls"] for attempt in candidate_rows)),
+                str(sum(attempt["hook_denials"] for attempt in candidate_rows)),
+                str(sum(bool(attempt["error"]) for attempt in baseline_rows + candidate_rows)),
+            ]
+        case_rows.append(row)
     return "\n\n".join(
         [
-            "# Agent benchmark",
+            "# Read hook agent benchmark" if is_hook else "# Agent benchmark",
             f"Client: {result['client']}. Model: {result['model']}.",
             verdict,
-            table(["Metric", "Baseline", "With skills", "Change"], metrics),
+            table(["Metric", "Baseline", treatment_label, "Change"], metrics),
             "## Per case",
-            table(
-                [
-                    "Case",
-                    "Baseline success",
-                    "Skills success",
-                    "Baseline E",
-                    "Skills E",
-                    "E change",
-                ],
-                case_rows,
-            ),
+            table(headers, case_rows),
             "E is tokens per success across all attempts, including failures. "
             "A dash means unavailable or a percentage with a zero baseline. "
             "Observed reads cover recognizable tool events only. Results are descriptive.",

@@ -68,12 +68,48 @@ uv run --locked python benchmarks/read_hook.py \
   --requests /tmp/bench-requests --cpython /tmp/bench-cpython --format markdown
 ```
 
-For each scale the report gives the exact revision, tracked file count, and target symbol.
+For each scale the JSON report gives the exact revision, tracked file count, and target lines.
+Choose an earlier and a later symbol in the same file to expose the effect of outline coverage
+independently of repository size. When the hook misses a target, compare with the full index to
+distinguish an omitted symbol from a parser or range problem.
 Compare a direct whole-file read, a direct read of the independently verified symbol range, an
 outline followed by a targeted read or whole-file retry, and a whole-file read with the hook
 enabled. The report gives UTF-8 response payload bytes, read counts, and local median duration.
 The local timings include hook and index process startup and exclude client and model time.
 Ctags availability can change outline results. This replay measures the hook's mechanics.
 Actual token consumption, tool choices, and task success require a client that invokes the hook.
+
+Use the replay to select hypotheses for a live comparison. Outline omissions point to ranking
+or pagination. Bad ranges point to the index parser. Extra reads on whole-file tasks measure
+the cost of intercepting those requests. Compare the hook and a no-hook control on those same
+tasks before deciding whether to keep the automatic hook. Compare successful task counts first
+and then tokens per success, including the cost of failed attempts.
+
+## Read hook quality
+
+Use an authenticated Claude Code CLI that supports `--include-hook-events`. A quick pair on the
+large fixture uses two agent sessions. It consumes model quota.
+
+```bash
+uv run --locked python benchmarks/read_hook_agent.py --model MODEL \
+  --requests /tmp/bench-requests --cpython /tmp/bench-cpython \
+  --scale large --scenario late --repeats 1 --format markdown
+```
+
+Omit the scale and scenario filters for all nine tasks. The runner alternates hook-on and
+hook-off order between repeats. Each run sees a fresh copy of the target source file, the same
+prompt, and only the Read tool. The source repositories provide fixture files. The benchmark
+does not include navigation across their full trees.
+
+- For an early or late symbol, the answer must reproduce its declaration and final source line.
+  For whole-file tasks, the answer must list every top-level function and class in order.
+- The verifier derives expected answers from the Python AST and source. It also checks that
+  the agent read the fixture and left it unchanged. JSON includes matched and expected items.
+- The report shows success counts, tokens per success, reads, denials, and execution errors
+  for each case. A quality drop blocks the efficiency verdict. Missing usage, execution
+  errors, or zero observed denials make the comparison inconclusive.
+- Whole-file and late-symbol results reveal where the hook creates retries. Replay diagnostics
+  can then distinguish outline omissions from incorrect ranges. Treat one repeat as a smoke
+  check and compare more pairs before changing the default.
 
 Isolated measurements of individual navigation commands are tracked in [TODO](../docs/TODO.md).

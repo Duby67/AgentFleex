@@ -6,9 +6,8 @@ Tags: `#bug`, `#security`, `#reliability`, `#feature`, `#tokens`, `#ci`, `#tests
 
 ## P3 — features
 
-- [ ] Measure the read hook in agent sessions #tokens #tests
-  - Use the three repositories from the [hook replay](../benchmarks/README.md#read-hook-replay).
-    Compare quality, tool calls, time, and tokens with the hook enabled and disabled.
+- [ ] Run the [Read hook quality benchmark](../benchmarks/README.md#read-hook-quality) #tokens #tests
+  - Compare enough paired agent sessions to decide whether to keep the default hook.
 - [ ] Benchmark individual navigation commands against native search and bounded reads #tokens
   - Include fallback parsing without ctags.
 - [ ] Automate skill activation tests #tests

@@ -18,7 +18,16 @@ from report import hook_report
 
 ROOT = Path(__file__).resolve().parents[1]
 HOOK = ROOT / "hooks/agentfleex.py"
+INDEX = ROOT / "skills/fleex-index/scripts/index.py"
 REPETITIONS = 7
+
+
+def sources(requests: Path, cpython: Path) -> tuple[tuple[str, Path, str, str, str], ...]:
+    return (
+        ("small", ROOT, "skills/fleex-index/scripts/index.py", "pattern_symbols", "cmd_refs"),
+        ("medium", requests, "src/requests/models.py", "RequestEncodingMixin", "Response"),
+        ("large", cpython, "Lib/argparse.py", "HelpFormatter", "ArgumentParser"),
+    )
 
 
 def git(repo: Path, *args: str) -> bytes:
@@ -62,8 +71,37 @@ def read_lines(path: Path, start: int, end: int) -> str:
         return "".join(islice(stream, start - 1, end))
 
 
+def outline_diagnosis(path: Path, symbol: str, start: int, end: int) -> str:
+    result = subprocess.check_output(
+        [
+            sys.executable,
+            str(INDEX),
+            "outline",
+            str(path),
+            "--root",
+            str(path.parent),
+            "--limit",
+            "1000000",
+        ],
+        encoding="utf-8",
+        timeout=30,
+    )
+    bounds = outline_range(result, symbol)
+    if bounds is None:
+        return "Symbol absent even in the full index"
+    if bounds[0] > start or bounds[1] < end:
+        return "Indexed range does not cover the symbol"
+    return "Symbol omitted from the hook outline"
+
+
 def measure(
-    repo: Path, file: str, symbol: str, repetitions: int, data: Path, label: str
+    repo: Path,
+    file: str,
+    symbol: str,
+    repetitions: int,
+    data: Path,
+    label: str,
+    position: str,
 ) -> dict[str, object]:
     path = repo / file
     text = path.read_text(encoding="utf-8")
@@ -105,7 +143,7 @@ def measure(
             raise ValueError(f"known range changed during replay: {file}")
 
         began = time.perf_counter()
-        session = f"{label}-{repeat}"
+        session = f"{label}-{position}-{repeat}"
         outline = invoke(repo, data, session, file)
         bounds = outline_range(outline, symbol)
         covers_symbol = bounds is not None and bounds[0] <= start and end <= bounds[1]
@@ -139,19 +177,30 @@ def measure(
             raise ValueError(f"hook output changed between repetitions: {file}")
         outcome = observation
 
+    assert outcome is not None
+    diagnosis = "Outline covers symbol"
+    if not outcome["outline_covers_symbol"]:
+        diagnosis = (
+            outline_diagnosis(path, symbol, start, end)
+            if outcome["hook_outline_bytes"]
+            else "Hook produced no outline"
+        )
     return {
         "scale": label,
+        "position": position,
         "revision": git(repo, "rev-parse", "HEAD").decode().strip(),
         "tracked_files": len(git(repo, "ls-tree", "-rz", "--name-only", "HEAD").split(b"\0")) - 1,
         "file": file,
         "file_lines": len(lines),
         "symbol": symbol,
+        "symbol_line": start,
+        "diagnosis": diagnosis,
         "whole_bytes": len(text.encode("utf-8")),
         "known_range_bytes": len(expected.encode("utf-8")),
         "median_seconds": {
             name: round(statistics.median(values), 6) for name, values in timings.items()
         },
-        **(outcome or {}),
+        **outcome,
     }
 
 
@@ -164,15 +213,12 @@ def main() -> None:
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
-    cases = (
-        ("small", ROOT, "skills/fleex-index/scripts/index.py", "pattern_symbols"),
-        ("medium", args.requests, "src/requests/models.py", "PreparedRequest"),
-        ("large", args.cpython, "Lib/argparse.py", "ArgumentParser"),
-    )
+    cases = sources(args.requests, args.cpython)
     with tempfile.TemporaryDirectory(prefix="agentfleex-read-hook-") as directory:
         rows = [
-            measure(repo.resolve(), file, symbol, args.repeats, Path(directory), scale)
-            for scale, repo, file, symbol in cases
+            measure(repo.resolve(), file, symbol, args.repeats, Path(directory), scale, position)
+            for scale, repo, file, early, late in cases
+            for position, symbol in (("early", early), ("late", late))
         ]
     result = {"repeats": args.repeats, "cases": rows}
     print(hook_report(result) if args.format == "markdown" else json.dumps(result, indent=2))
