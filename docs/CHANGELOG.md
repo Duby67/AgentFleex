@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the explicit `fleex-context` skill to save and load a compact handoff between
+  sessions. The note stays in local Git metadata and adds no background work.
+
 ## [0.5.0](https://github.com/Duby67/AgentFleex/releases/tag/0.5.0)
 
 - Repository audits compare relevant templates with existing settings and apply agreed updates.
