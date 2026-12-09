@@ -53,9 +53,12 @@ references are read only when the skill is used. Skills marked explicit run only
 | [fleex-docs](./skills/fleex-docs/SKILL.md) | Human docs and the [backlog](./skills/fleex-docs/references/todo.md) | automatic |
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
 | [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
-| [fleex-repo](./skills/fleex-repo/SKILL.md) | Audit and setup of Git and GitHub files and settings, and the release mechanism | explicit |
+| [fleex-repo](./skills/fleex-repo/SKILL.md) | Local cleanup audit, GitHub setup and refresh, and release workflows | explicit |
 
 Use the project's configured checks at the pre-commit and CI checkpoints.
+
+For a local cleanup audit, invoke `fleex-repo` with `cleanup` (for example,
+`$fleex-repo cleanup` in Codex). It proposes changes without applying them.
 
 ## Layout for repositories configured by AgentFleex
 

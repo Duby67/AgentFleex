@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a local, read-only-by-default cleanup audit to `fleex-repo`. It distinguishes
+  evidenced removal candidates from files with unknown consumers.
+
 ## [0.5.0](https://github.com/Duby67/AgentFleex/releases/tag/0.5.0)
 
 - Repository audits compare relevant templates with existing settings and apply agreed updates.

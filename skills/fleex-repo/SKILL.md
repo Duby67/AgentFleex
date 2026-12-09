@@ -1,13 +1,22 @@
 ---
 name: fleex-repo
-description: Explicitly invoked setup of new GitHub repositories or audit and refresh of existing repositories against AgentFleex assets and conventions.
+description: Explicitly invoked local cleanup audit, or GitHub repository setup, refresh, and release workflow maintenance.
 disable-model-invocation: true
 ---
 
 # Repository
 
 Apply shared organization principles to the repository's actual needs and existing conventions.
-GitHub only.
+
+## Local cleanup
+
+When explicitly invoked with `cleanup` or asked within this skill to prune obsolete files,
+follow the [local cleanup guide](references/cleanup.md) and stop there. This path works in
+any local Git worktree. Audit without writes by default. It does not configure GitHub, install
+templates, or set up releases. Route a request only about code performance or one area
+owned below to that area instead.
+
+The remaining sections describe GitHub setup and refresh.
 
 ## Audit
 
