@@ -8,6 +8,10 @@
   UTF-8 handling in PowerShell and what to record so the next session can resume.
 - Added a local, read-only-by-default cleanup audit to `fleex-repo`. It distinguishes
   evidenced removal candidates from files with unknown consumers.
+- Added an explicit `fleex-repo` modernization review for legacy layout, duplicate skills,
+  editor settings, and developer tooling. Approved project choices can be kept locally and
+  are surfaced in later reviews. Branch naming and versioning follow existing project
+  conventions; templates supply optional defaults only where needed.
 
 ## [0.5.0](https://github.com/Duby67/AgentFleex/releases/tag/0.5.0)
 

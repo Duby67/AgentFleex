@@ -29,10 +29,15 @@ Templates are in `../assets/github/`. Obtain the repository name and visibility 
 
 ## Default branch workflow
 
-For new setups adopting these defaults, use `develop` as the default working branch.
-Start each change on a task branch from `develop` and squash-merge its PR into `develop`.
-When the project publishes or deploys, open a PR from `develop` into `main` and use a merge
-commit. Run publishing and any configured production deployment after the merge.
+Keep existing branch names, PR targets, and merge rules confirmed by the project. A repository
+that works directly from `main` does not need `develop` just to match a template. If only task
+naming is missing, propose `<type>/<kebab-description>` (for example, `fix/update-installer`)
+without changing the existing branch flow.
+
+For projects without an established branch flow that choose these defaults, use `develop` as
+the working branch. Start changes on task branches from `develop` and squash their PRs there.
+If the project needs a separate production or release branch, propose `main` for it, with
+a merge commit from `develop` and the agreed publish or deployment steps after merge.
 
 ## Settings
 
