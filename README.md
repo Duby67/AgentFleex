@@ -21,11 +21,9 @@ across projects and choose files and workflows for each project's needs.
 
 ## AgentFleex repository
 
-| Area | Role |
-| --- | --- |
-| Project | The repository's own rules, configuration, and documentation, including `AGENTS.md`, `README.md`, and `docs/`. |
-| Tests and benchmarks | Tests in `tests/` verify behavior. The [benchmark guide](benchmarks/README.md) covers measuring agent performance. |
-| Plugin | The repository's main product, with shared skills in `skills/`, hooks in `hooks/`, and client distribution metadata. |
+Skills live in `skills/`, hooks in `hooks/`, and tests in `tests/`. Project rules are in
+[`AGENTS.md`](AGENTS.md); other project docs are in `docs/`. The
+[benchmark guide](benchmarks/README.md) covers measuring agent performance.
 
 ## Installation
 
