@@ -25,7 +25,7 @@ Hard rules; stop and report instead of working around them.
 - Run targeted checks or a quick functional check for routine changes. Run the full
   [checks](docs/CONTRIBUTING.md#checks) on request, before a PR, or after substantial feature
   changes. Report results for the state actually checked.
-- Record user-visible changes under `## Unreleased` in [the changelog](docs/CHANGELOG.md).
+- Record only user-visible changes under `## Unreleased` in [the changelog](docs/CHANGELOG.md).
 - Read [the release instructions](docs/RELEASING.md) when preparing a release or a version bump.
 
 ## Language

@@ -12,7 +12,8 @@ work. A request to prepare a release or release PR can imply a version bump. Ask
 a version on the agent's own initiative. Preparing a release and opening its PR are separate actions.
 
 With this default, merging the release PR into `main` tags the version and publishes the changelog
-notes. Fix release bugs on `develop` and ship them with the next patch.
+notes. Preserve a project's dedicated release notes source when it has one. Fix release bugs
+on `develop` and ship them with the next patch.
 
 ## Versions
 
@@ -28,8 +29,8 @@ notes. Fix release bugs on `develop` and ship them with the next patch.
 
 `docs/CHANGELOG.md` starts with `## Unreleased`, then one
 `## [x.y.z](https://github.com/<owner>/<repo>/releases/tag/x.y.z)` section per release, newest
-first. Record user-visible changes under `## Unreleased` as the problem solved and resulting
-behavior.
+first. Record only user-visible changes under `## Unreleased` as the problem solved and
+resulting behavior. Follow the documentation owner for changelog content.
 
 ## Mechanism
 

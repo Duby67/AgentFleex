@@ -31,6 +31,13 @@ Use the project's documented language, the existing document's language, or the 
 language for a new document, in that order. For `TODO.md`, use the
 [backlog guide](references/todo.md).
 
+## Changelog and release notes
+
+Record only user-visible changes in a changelog by default. Describe what changed for the
+reader and any action they need to take. Keep internal-only changes in commit history or PRs.
+Use the project's dedicated release notes when it has them. Otherwise, use the user-visible
+changelog entries for publication.
+
 ## Check
 
 Check names, paths, links, and claims that changed. Run the project's documentation checks.
