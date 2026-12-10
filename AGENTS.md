@@ -15,6 +15,7 @@ Hard rules; stop and report instead of working around them.
 ## Work
 
 - Follow the project's [branch workflow](docs/CONTRIBUTING.md#branches).
+- Commit your verified changes before reporting completion. Keep unrelated changes out of the commit.
 - Keep agent rules in `AGENTS.md` and reference it from other agent instruction files.
 - Keep skills in `skills/` and link agent-specific skill paths with relative symlinks. Ignore local
   agent directories except for `.agents/plugins/marketplace.json`.
