@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Added `fleex-repo bootstrap` to review new and partially configured repositories and fill
+  agreed gaps using local or bundled templates.
 - Added the explicit `fleex-context` skill to save and load a compact handoff between
   sessions. The note stays in local Git metadata and adds no background work.
 - Prevented `fleex-context save` from overwriting another branch's handoff. Clarified

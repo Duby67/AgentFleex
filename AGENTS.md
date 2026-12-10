@@ -14,8 +14,6 @@ Hard rules; stop and report instead of working around them.
 
 ## Work
 
-Reuse existing code and make the smallest complete change. Read only the relevant sections.
-
 - Follow the project's [branch workflow](docs/CONTRIBUTING.md#branches).
 - Keep agent rules in `AGENTS.md` and reference it from other agent instruction files.
 - Keep skills in `skills/` and link agent-specific skill paths with relative symlinks. Ignore local

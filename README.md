@@ -58,6 +58,10 @@ references are read only when the skill is used. Skills marked explicit run only
 
 Use the project's configured checks at the pre-commit and CI checkpoints.
 
+For a new or partially configured repository, invoke `$fleex-repo bootstrap` and optionally
+provide a local template directory. It reviews the repository first and proposes templates
+for gaps in the workflows you requested.
+
 For a local cleanup audit, invoke `fleex-repo` with `cleanup` (for example,
 `$fleex-repo cleanup` in Codex). It proposes changes without applying them.
 
