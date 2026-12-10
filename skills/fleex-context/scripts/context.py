@@ -124,7 +124,7 @@ def load(root: Path, note: Path) -> None:
         raise ValueError("Handoff belongs to a different worktree path; review before replacing it")
     current = snapshot()
     if current["branch"] != record["branch"]:
-        raise ValueError("Handoff was saved on a different branch; switch back or save a new one")
+        raise ValueError("Handoff was saved on a different branch; switch back to load it")
     if current["head"] != record["head"]:
         print("Review required: HEAD changed since the handoff.")
     if current["dirty"] or record["dirty"]:

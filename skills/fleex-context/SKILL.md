@@ -18,15 +18,15 @@ when it has one; otherwise use an available Python interpreter. Do not install d
 
 Use `context.py save` and pass a short Markdown brief on standard input, not as an argument.
 Send UTF-8 input. In PowerShell, set the native pipe encoding for this call. Here,
-`$brief` holds the Markdown and `$contextScript` is the path to the bundled script:
+`$Brief` holds the Markdown and `$ContextScript` is the path to the bundled script:
 
 ```powershell
-$previousEncoding = $OutputEncoding
+$PreviousEncoding = $OutputEncoding
 try {
-    $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-    $brief | python $contextScript save
+    $OutputEncoding = [System.Text.UTF8Encoding]::new($False)
+    $Brief | python $ContextScript save
 } finally {
-    $OutputEncoding = $previousEncoding
+    $OutputEncoding = $PreviousEncoding
 }
 ```
 
