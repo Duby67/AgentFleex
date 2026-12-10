@@ -29,6 +29,7 @@ try {
     $OutputEncoding = $previousEncoding
 }
 ```
+
 Use what is available in the conversation plus targeted checks when needed. Do not scan
 transcripts, tool logs, or unrelated files. Include only information the next session needs:
 

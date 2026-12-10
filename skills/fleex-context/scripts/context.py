@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from io import TextIOWrapper
 from pathlib import Path
 from typing import Any
 
@@ -63,7 +64,7 @@ def read_record(note: Path) -> dict[str, Any]:
     try:
         record = json.loads(data)
     except ValueError as error:
-        raise ValueError("Stored handoff is unreadable; use clear to remove it before saving again") from error
+        raise ValueError("Stored handoff is unreadable; use clear before saving again") from error
     if (
         not isinstance(record, dict)
         or record.get("schema") != SCHEMA
@@ -138,7 +139,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("save", "load", "clear"))
     args = parser.parse_args()
-    if not sys.stdout.isatty():
+    if isinstance(sys.stdout, TextIOWrapper) and not sys.stdout.isatty():
         # Windows pipes can default to a legacy code page.
         sys.stdout.reconfigure(encoding="utf-8")
     try:
