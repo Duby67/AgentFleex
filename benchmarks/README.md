@@ -1,6 +1,7 @@
 # AgentFleex benchmarks
 
-The runner measures agent performance on disposable repositories. It is development tooling.
+These benchmarks are experimental and under active development. The runner measures agent
+performance on disposable repositories.
 The current adapter uses the authenticated Codex CLI.
 
 ## Run

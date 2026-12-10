@@ -12,8 +12,9 @@ bump comes from your own assessment, ask the user before changing the version.
 
 Every merge into `main` is a release:
 
-1. On `develop`, raise `project.version` in `pyproject.toml` above the latest tag, then run
-   `uv lock` and the sync command to update both plugin manifests:
+1. Create a task branch from `develop` following the [branch workflow](CONTRIBUTING.md#branches).
+   Raise `project.version` in `pyproject.toml` above the latest tag, then run `uv lock` and the
+   sync command to update both plugin manifests:
 
    ```bash
    uv run --locked python skills/fleex-repo/scripts/release.py \
@@ -23,13 +24,15 @@ Every merge into `main` is a release:
 2. Review `## Unreleased` for user-visible changes only. This section becomes the published
    release notes. Rename it to `## [x.y.z](https://github.com/Duby67/AgentFleex/releases/tag/x.y.z)`
    in the changelog and leave an empty `## Unreleased` above it.
-3. Run the local checks and push `develop`.
-4. Open a pull request from `develop` into `main`. The release check verifies the source branch,
-   manifest versions, an empty `## Unreleased`, notes for the new version, and a version above the
-   latest tag. [Release script](../skills/fleex-repo/scripts/release.py)
+3. Run the [local checks](CONTRIBUTING.md#checks), then open a pull request from the task branch
+   into `develop`. Squash-merge it after checks pass.
+4. Open a release pull request from `develop` into `main`. CI checks the source branch.
+   The [release script](../skills/fleex-repo/scripts/release.py) checks that the version is above
+   the latest tag, both manifests match, the new version has notes, and no entries remain
+   under `## Unreleased`.
 5. Merge with **Create a merge commit**. Squash and rebase merges rewrite the commits, so `main` and
    `develop` diverge.
-6. The push to `main` repeats the release check, tags the version, and publishes it as the latest
-   GitHub release with the notes from that section.
+6. On the push to `main`, CI reruns the release script's checks, then creates the tag and publishes
+   the latest GitHub release with the version's notes.
 
 A bug in a release is fixed on `develop` and shipped with the next patch version.

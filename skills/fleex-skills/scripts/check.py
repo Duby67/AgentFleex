@@ -10,6 +10,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from install_portable import CLIENT_DIRS, PORTABLE_MARKER
+
 PLUGIN_SKILLS = Path(__file__).resolve().parents[2]
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REFERENCE = re.compile(r"\$[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
@@ -111,9 +113,31 @@ class Validator:
     def skill_sources(self) -> set[Path]:
         expected = self.root / "skills"
         source = None
+        portable = set()
+        clients = {directory: client for client, directory in CLIENT_DIRS.items()}
         candidates = [expected, *sorted(self.root.glob(".*/skills"))]
         for path in candidates:
             if not path.exists() and not path.is_symlink():
+                continue
+            marker = path / PORTABLE_MARKER
+            client = clients.get(path.parent.name)
+            if client and not path.is_symlink() and (marker.exists() or marker.is_symlink()):
+                if (
+                    marker.is_symlink()
+                    or not marker.is_file()
+                    or self.read(marker).strip() != client
+                ):
+                    self.error(
+                        marker, f"expected a regular portable installation marker for {client}"
+                    )
+                else:
+                    portable.add(path)
+                    if client == "gemini":
+                        for skill in sorted(path.glob("*/SKILL.md")):
+                            if fields(self.read(skill)).get("disable-model-invocation") == "true":
+                                self.error(
+                                    skill, "Gemini portable catalogs exclude explicit-only skills"
+                                )
                 continue
             if path != expected and (
                 not path.is_symlink() or Path(os.readlink(path)) != Path("../skills")
@@ -130,7 +154,7 @@ class Validator:
             if target != expected:
                 self.error(path, "move project skills to skills/ and link agent paths to it")
         if source is None:
-            return set()
+            return portable
         for agent in (".agents", ".claude", ".cursor"):
             directory = self.root / agent
             path = directory / "skills"
@@ -140,7 +164,7 @@ class Validator:
                 and git_paths(self.root, "--others", "--", agent)
             ):
                 self.error(path, "agent is used; make it a relative symlink '../skills'")
-        sources = {expected} if expected.is_dir() else set()
+        sources = portable | ({expected} if expected.is_dir() else set())
         if source.is_relative_to(self.root) and source != PLUGIN_SKILLS:
             sources.add(source)
         return sources
