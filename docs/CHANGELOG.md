@@ -2,8 +2,15 @@
 
 ## Unreleased
 
+## [0.6.0](https://github.com/Duby67/AgentFleex/releases/tag/0.6.0)
+
+- `fleex-repo` supplies short PR verification checklists and single-field issue forms.
+- `fleex-agents` keeps one-off reading requests out of `AGENTS.md` and uses task-triggered
+  links for detailed procedures.
+- Repository setup and modernization reviews now propose local or bundled templates for
+  confirmed gaps in the requested workflows, including in empty repositories.
 - Updated `fleex-docs` to cut information readers already have while preserving conditions,
-  exceptions, and verification status. Added examples for README, changelog, PR, and how-to text.
+  exceptions, and verification status. Changelogs report only user-visible changes by default.
 - Added the explicit `fleex-context` skill to save and load a compact handoff between
   sessions. The note stays in local Git metadata and adds no background work.
 - Prevented `fleex-context save` from overwriting another branch's handoff. Clarified
@@ -15,6 +22,8 @@
   editor settings, and developer tooling. Approved project choices can be kept locally and
   are surfaced in later reviews. Branch naming and versioning follow existing project
   conventions; templates supply optional defaults only where needed.
+- Validate skills on Linux, macOS, and Windows with one Python command. Manifest versions are
+  compared regardless of JSON formatting, and invalid manifests identify the affected file.
 
 ## [0.5.0](https://github.com/Duby67/AgentFleex/releases/tag/0.5.0)
 

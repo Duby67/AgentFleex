@@ -6,6 +6,6 @@ body:
     id: reproduction
     attributes:
       label: Steps to reproduce
-      description: Include expected and actual behavior, the client, and the AgentFleex version.
+      description: Include expected vs. actual behavior, client, and version.
     validations:
       required: true

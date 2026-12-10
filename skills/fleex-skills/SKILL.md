@@ -18,5 +18,5 @@ guidance for package content. When setting up AgentFleex's shared layout, put pr
   `policy.allow_implicit_invocation: false` in Codex's `agents/openai.yaml`.
 
 Validate discovery and references for the clients affected by the change. For the AgentFleex
-layout, run `scripts/check.sh` or `scripts/check.ps1` from the target repository root. When trigger
+layout, run `scripts/check.py` with Python 3.9+ from the target repository root. When trigger
 behavior changes, try representative requests and near misses.

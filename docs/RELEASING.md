@@ -20,7 +20,8 @@ Every merge into `main` is a release:
      --manifest .claude-plugin/plugin.json --manifest .codex-plugin/plugin.json sync
    ```
 
-2. Rename `## Unreleased` to `## [x.y.z](https://github.com/Duby67/AgentFleex/releases/tag/x.y.z)`
+2. Review `## Unreleased` for user-visible changes only. This section becomes the published
+   release notes. Rename it to `## [x.y.z](https://github.com/Duby67/AgentFleex/releases/tag/x.y.z)`
    in the changelog and leave an empty `## Unreleased` above it.
 3. Run the local checks and push `develop`.
 4. Open a pull request from `develop` into `main`. The release check verifies the source branch,

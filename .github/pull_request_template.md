@@ -4,6 +4,8 @@
 
 ## Verification
 
-- [ ] <!-- Record a check and its outcome. -->
+- [ ] Tests passed.
+- [ ] Pre-commit checks passed.
+- [ ] Skill validation passed.
 
 <!-- Record user-visible changes in docs/CHANGELOG.md. -->

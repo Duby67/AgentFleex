@@ -6,6 +6,6 @@ body:
     id: proposal
     attributes:
       label: Problem and proposed change
-      description: Describe the current problem and the outcome you want.
+      description: What should improve, and how?
     validations:
       required: true

@@ -6,6 +6,6 @@ body:
     id: proposal
     attributes:
       label: Problem and proposed change
-      description: Describe the agent workflow and where time or effort is lost.
+      description: Which workflow should improve, and how?
     validations:
       required: true

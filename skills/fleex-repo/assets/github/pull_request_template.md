@@ -4,4 +4,7 @@
 
 ## Verification
 
-- [ ] <!-- Record a check and its outcome. -->
+<!-- Keep only checks that apply to this PR. -->
+- [ ] Tests passed.
+- [ ] Pre-commit checks passed.
+- [ ] Skill validation passed.

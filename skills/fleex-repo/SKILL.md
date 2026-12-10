@@ -1,6 +1,6 @@
 ---
 name: fleex-repo
-description: Explicitly invoked local modernization and cleanup reviews, or GitHub setup and release maintenance.
+description: Explicit repository setup, modernization and cleanup reviews, GitHub setup, and release maintenance.
 disable-model-invocation: true
 ---
 
@@ -12,6 +12,7 @@ Apply shared organization principles to the repository's actual needs and existi
 
 Run only when the user explicitly names or selects `fleex-repo`. Never invoke it automatically.
 
+- **Set up a new or partially configured repository:** start with the audit below.
 - **Modernize an old repository:** use the [local modernization review](references/modernize.md).
   An explicit request to review and modernize the repository selects this route without a
   special command. Review first; do not write files, install templates, or change GitHub settings.
@@ -22,6 +23,11 @@ Run only when the user explicitly names or selects `fleex-repo`. Never invoke it
 
 For any audit of an existing local checkout, read and surface applicable
 [recorded decisions](references/decisions.md) before recommending changes.
+
+During setup, refresh, or modernization, use the [bootstrap guide](references/bootstrap.md)
+automatically for confirmed gaps in the requested workflows. A request using the word
+`bootstrap` follows the same setup cycle. Keep cleanup-only and review-only work within
+the requested scope.
 
 ## Preserve branch and version conventions
 
@@ -79,7 +85,8 @@ update every link to it in the same change.
 ## Apply
 
 - Show the plan (files to add or move, settings to change) and apply it after the user agrees.
-- Select templates from `assets/` for the agreed workflows. Replace each placeholder with a
+- Select templates for the agreed workflows from `assets/` or the agreed bootstrap source.
+  Replace each placeholder with a
   verified project value. Merge with existing files or report differences.
 - When refreshing an existing repository, apply the agreed audit findings and preserve
   unrelated configuration and project-specific settings.

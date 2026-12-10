@@ -14,9 +14,8 @@ Hard rules; stop and report instead of working around them.
 
 ## Work
 
-Reuse existing code and make the smallest complete change. Read only the relevant sections.
-
 - Follow the project's [branch workflow](docs/CONTRIBUTING.md#branches).
+- Commit your verified changes before reporting completion. Keep unrelated changes out of the commit.
 - Keep agent rules in `AGENTS.md` and reference it from other agent instruction files.
 - Keep skills in `skills/` and link agent-specific skill paths with relative symlinks. Ignore local
   agent directories except for `.agents/plugins/marketplace.json`.
@@ -26,7 +25,7 @@ Reuse existing code and make the smallest complete change. Read only the relevan
 - Run targeted checks or a quick functional check for routine changes. Run the full
   [checks](docs/CONTRIBUTING.md#checks) on request, before a PR, or after substantial feature
   changes. Report results for the state actually checked.
-- Record user-visible changes under `## Unreleased` in [the changelog](docs/CHANGELOG.md).
+- Record only user-visible changes under `## Unreleased` in [the changelog](docs/CHANGELOG.md).
 - Read [the release instructions](docs/RELEASING.md) when preparing a release or a version bump.
 
 ## Language

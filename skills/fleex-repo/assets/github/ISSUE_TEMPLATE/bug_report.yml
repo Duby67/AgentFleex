@@ -6,6 +6,6 @@ body:
     id: reproduction
     attributes:
       label: Steps to reproduce
-      description: Include what happened, what you expected, and the relevant versions.
+      description: Include expected vs. actual behavior and versions.
     validations:
       required: true
