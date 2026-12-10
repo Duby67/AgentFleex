@@ -54,9 +54,12 @@ references are read only when the skill is used. Skills marked explicit run only
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
 | [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
 | [fleex-context](./skills/fleex-context/SKILL.md) | Compact local handoff between sessions in one Git worktree | explicit |
-| [fleex-repo](./skills/fleex-repo/SKILL.md) | Audit and setup of Git and GitHub files and settings, and the release mechanism | explicit |
+| [fleex-repo](./skills/fleex-repo/SKILL.md) | Local cleanup audit, GitHub setup and refresh, and release workflows | explicit |
 
 Use the project's configured checks at the pre-commit and CI checkpoints.
+
+For a local cleanup audit, invoke `fleex-repo` with `cleanup` (for example,
+`$fleex-repo cleanup` in Codex). It proposes changes without applying them.
 
 ## Session handoff
 
