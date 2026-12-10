@@ -95,6 +95,11 @@ def save(root: Path, note: Path) -> None:
                 "Handoff belongs to a different worktree path or branch; "
                 "left it unchanged. Use clear only if you intend to discard it."
             )
+        if record["branch"] == "HEAD" and previous["head"] != record["head"]:
+            raise ValueError(
+                "Handoff belongs to a different detached HEAD commit; left it unchanged. "
+                "Return to that commit to update it, or use clear to discard it."
+            )
         if previous == record:
             print("Handoff unchanged.")
             return

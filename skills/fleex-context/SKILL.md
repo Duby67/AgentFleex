@@ -43,8 +43,9 @@ Aim for 250–500 tokens; shorter is better. The helper rejects a brief over 4 K
 than truncating it. Omit secrets, private data, long output, and details the next session
 can retrieve cheaply. If earlier context is unavailable, state what is missing. If there
 is nothing worth carrying forward, tell the user and leave any previous handoff alone.
-Saving replaces the single handoff for this worktree only if the path and branch match.
-If a note belongs to another branch or cannot be read, leave it in place. Use `clear`
+Saving replaces the single handoff only if the worktree and branch match, or at the same
+commit when detached. If a note belongs to a different checkout state or cannot be read,
+leave it in place. Use `clear`
 only if the user explicitly asks to discard it. If the sandbox blocks writes to Git
 metadata, report that the note was not saved; do not write it elsewhere.
 
