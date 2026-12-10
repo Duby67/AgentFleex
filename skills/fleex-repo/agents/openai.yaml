@@ -1,6 +1,6 @@
 interface:
   display_name: "Repository"
-  short_description: "Audit local cleanup or set up GitHub repository workflows"
-  default_prompt: "Use $fleex-repo cleanup to audit obsolete files without changing the repo."
+  short_description: "Review repository modernization or set up GitHub workflows"
+  default_prompt: "Use $fleex-repo for a read-only modernization review."
 policy:
   allow_implicit_invocation: false

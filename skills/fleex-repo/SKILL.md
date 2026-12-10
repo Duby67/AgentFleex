@@ -1,6 +1,6 @@
 ---
 name: fleex-repo
-description: Explicitly invoked local cleanup audit, or GitHub repository setup, refresh, and release workflow maintenance.
+description: Explicitly invoked local modernization and cleanup reviews, or GitHub setup and release maintenance.
 disable-model-invocation: true
 ---
 
@@ -8,15 +8,20 @@ disable-model-invocation: true
 
 Apply shared organization principles to the repository's actual needs and existing conventions.
 
-## Local cleanup
+## Choose a route
 
-When explicitly invoked with `cleanup` or asked within this skill to prune obsolete files,
-follow the [local cleanup guide](references/cleanup.md) and stop there. This path works in
-any local Git worktree. Audit without writes by default. It does not configure GitHub, install
-templates, or set up releases. Route a request only about code performance or one area
-owned below to that area instead.
+Run only when the user explicitly names or selects `fleex-repo`. Never invoke it automatically.
 
-The remaining sections describe GitHub setup and refresh.
+- **Modernize an old repository:** use the [local modernization review](references/modernize.md).
+  An explicit request to review and modernize the repository selects this route without a
+  special command. Review first; do not write files, install templates, or change GitHub settings.
+- **Only find obsolete files:** use the [local cleanup guide](references/cleanup.md).
+- **Set up or refresh GitHub workflows and settings:** use the remaining sections below. Do not
+  turn a local review into GitHub setup or a release.
+- **One area or runtime performance:** keep the narrower scope and defer to the relevant owner.
+
+For any audit of an existing local checkout, read and surface applicable
+[recorded decisions](references/decisions.md) before recommending changes.
 
 ## Audit
 
