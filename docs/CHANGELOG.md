@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- PR templates use a short checklist of checks that passed. Issue forms keep one required field.
 - `fleex-agents` keeps one-off reading requests out of `AGENTS.md` and uses task-triggered
   links for detailed procedures.
 - Repository setup and modernization reviews now propose local or bundled templates for

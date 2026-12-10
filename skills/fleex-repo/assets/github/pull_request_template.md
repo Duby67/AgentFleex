@@ -4,4 +4,6 @@
 
 ## Verification
 
-- [ ] <!-- Record a check and its outcome. -->
+<!-- Keep only checks that apply to this PR. -->
+- [ ] Tests passed.
+- [ ] Lint and formatting checks passed.
