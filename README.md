@@ -1,6 +1,9 @@
 # AgentFleex
 
-AgentFleex helps Claude Code and Codex agents navigate code and maintain repository rules, skills,
+<!-- markdownlint-disable-next-line MD033 -->
+<img src=".claude-plugin/icon.png" alt="AgentFleex bot" width="128">
+
+AgentFleex helps agents navigate code and maintain repository rules, skills,
 documentation, checks, and release workflows.
 
 ## Philosophy
@@ -21,8 +24,8 @@ across projects and choose files and workflows for each project's needs.
 | Area | Role |
 | --- | --- |
 | Project | The repository's own rules, configuration, and documentation, including `AGENTS.md`, `README.md`, and `docs/`. |
-| Tests and benchmarks | Tests in `tests/` verify behavior. Future benchmarks will measure how features affect agent work, including token consumption and action counts. |
-| Plugin | The repository's main product for Claude Code and Codex, with its skills in `skills/`, hooks in `hooks/`, and client distribution metadata. |
+| Tests and benchmarks | Tests in `tests/` verify behavior. The [benchmark guide](benchmarks/README.md) covers measuring agent performance. |
+| Plugin | The repository's main product, with shared skills in `skills/`, hooks in `hooks/`, and client distribution metadata. |
 
 ## Installation
 
@@ -42,15 +45,13 @@ codex plugin add agentfleex@agentfleex
 
 ## Skills
 
-Both clients find a skill by its `description`, which goes into every request; the body and its
-references are read only when the skill is used. Skills marked explicit run only as
-`$<skill>` (Codex) or `/<skill>` (Claude Code), so their descriptions cost no context.
+Invoke the repository setup skill with `$fleex-repo` in Codex or `/fleex-repo` in Claude Code.
 
 | Skill | Owns | Invocation |
 | --- | --- | --- |
-| [fleex-agents](./skills/fleex-agents/SKILL.md) | `AGENTS.md`, `.claude/CLAUDE.md`, and the [catalog of shared rules](./skills/fleex-agents/references/rules.md) | automatic |
+| [fleex-agents](./skills/fleex-agents/SKILL.md) | Repository instructions for agents | automatic |
 | [fleex-skills](./skills/fleex-skills/SKILL.md) | Shared skill discovery and wiring across clients | automatic |
-| [fleex-docs](./skills/fleex-docs/SKILL.md) | Human docs and the [backlog](./skills/fleex-docs/references/todo.md) | automatic |
+| [fleex-docs](./skills/fleex-docs/SKILL.md) | Human-facing documentation | automatic |
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
 | [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
 | [fleex-context](./skills/fleex-context/SKILL.md) | Compact local handoff between sessions in one Git worktree | explicit |
@@ -111,27 +112,17 @@ and changelogs, tags the version, and publishes a GitHub release with notes from
 
 ## Hooks
 
-The plugin ships only a `PreToolUse` hook matching Claude Code's `Read` tool. The first whole read
-of a file over 400 lines is denied with its fleex-index outline; repeating the read allows the
-whole file. Ranged reads and short or binary files pass through. Line counting uses bounded
-buffers, and atomic markers prevent repeated denials when reads run concurrently.
-
-Hooks need `python3` or `python` on `PATH` and `CLAUDE_PLUGIN_DATA` or `PLUGIN_DATA` pointing to
-a private plugin data directory. There is no shared temporary-directory fallback. Codex must trust
-plugin hooks in `/hooks`, but this matcher does not intercept shell commands or other read tools.
-
-## Saving tokens
-
-The main cost is what goes into every request: `AGENTS.md` and skill descriptions. `AGENTS.md`
-holds only what every task needs and the agent cannot infer; rare tasks live in skill references
-or in explicit skills; every fact lives in one place, and everything else links to it. Rules once
-written into a repository's `AGENTS.md` belong to its owner and are not synced with the catalog.
+On the first whole-file read of a text file over 400 lines, Claude Code's `Read` hook returns an
+outline when one is available. Repeat the read to get the whole file. The hook needs Python on
+`PATH` and a private plugin data directory supplied by the client.
 
 ## Contributing
 
-Development setup, checks, branches, pull requests, and releases:
-[CONTRIBUTING.md](docs/CONTRIBUTING.md). Security reports: [SECURITY.md](docs/SECURITY.md).
-Licensed under [MIT](./LICENSE).
+- [Development setup, checks, and pull requests](docs/CONTRIBUTING.md)
+- [Agent and Read hook benchmarks](benchmarks/README.md)
+- [Release process](docs/RELEASING.md)
+- [Security reporting](docs/SECURITY.md)
+- [MIT license](LICENSE)
 
 ## References
 
