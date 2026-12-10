@@ -1,6 +1,6 @@
 ---
 name: fleex-repo
-description: Explicit repository bootstrap, modernization and cleanup reviews, GitHub setup, and release maintenance.
+description: Explicit repository setup, modernization and cleanup reviews, GitHub setup, and release maintenance.
 disable-model-invocation: true
 ---
 
@@ -12,8 +12,7 @@ Apply shared organization principles to the repository's actual needs and existi
 
 Run only when the user explicitly names or selects `fleex-repo`. Never invoke it automatically.
 
-- **Set up a new or partially configured repository:** use the [bootstrap guide](references/bootstrap.md).
-  Start with the audit below. Use bootstrap to fill gaps found in that audit.
+- **Set up a new or partially configured repository:** start with the audit below.
 - **Modernize an old repository:** use the [local modernization review](references/modernize.md).
   An explicit request to review and modernize the repository selects this route without a
   special command. Review first; do not write files, install templates, or change GitHub settings.
@@ -24,6 +23,11 @@ Run only when the user explicitly names or selects `fleex-repo`. Never invoke it
 
 For any audit of an existing local checkout, read and surface applicable
 [recorded decisions](references/decisions.md) before recommending changes.
+
+During setup, refresh, or modernization, use the [bootstrap guide](references/bootstrap.md)
+automatically for confirmed gaps in the requested workflows. A request using the word
+`bootstrap` follows the same setup cycle. Keep cleanup-only and review-only work within
+the requested scope.
 
 ## Preserve branch and version conventions
 
