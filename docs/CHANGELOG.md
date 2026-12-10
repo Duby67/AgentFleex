@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `fleex-agents` keeps one-off reading requests out of `AGENTS.md` and uses task-triggered
+  links for detailed procedures.
 - Repository setup and modernization reviews now propose local or bundled templates for
   confirmed gaps in the requested workflows, including in empty repositories.
 - Added the explicit `fleex-context` skill to save and load a compact handoff between

@@ -29,6 +29,21 @@ The repository owner's rules are decisions, not drafts. Change their form, never
 - when a rule looks wrong, obsolete, or contradicts code or another rule, keep it and report it;
 - move a long task-specific procedure to a skill only with the user's consent.
 
+## Keep task details with their owner
+
+- When asked to read or use a file, use it for the current task. Add an enduring rule only
+  when the user asks to make the behavior persistent. Extract the intended behavior without
+  copying the request, excerpts from the file, or surrounding examples. Preserve any explicit
+  standing requirement to read a specific section and its original trigger.
+- Keep constraints that apply across tasks directly in `AGENTS.md`. For a task-specific
+  procedure, state when it applies and link to the relevant section of its owning file.
+  Keep the steps, examples, and long command lists there. If that section does not exist,
+  propose a home for the details before moving any existing owner-approved procedure.
+- Link to the narrowest verified section and make its trigger explicit. For example, link
+  to the branch workflow for branch work and to the release instructions for a release or
+  version bump. Include a command inline when it applies broadly, such as the required
+  Python runner. Avoid blanket instructions to read all linked files at startup.
+
 ## Remove
 
 - Default agent behavior: "write clean code", "follow best practices", "read code before changing
