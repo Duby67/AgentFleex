@@ -1,12 +1,9 @@
 ---
 name: fleex-docs
-description: Maintain human-facing Markdown using verified project behavior. Use for README, TODO, and other human documentation. Do not use for AGENTS.md or skills.
+description: Write or edit human-facing Markdown, including README and TODO, using verified project behavior. Skip AGENTS.md and skill files.
 ---
 
 # Docs
-
-Write for the reader's task. Keep one canonical place for each fact, and keep enough local
-context for this document to be useful on its own.
 
 1. **Identify the reader and their goal.** Infer both from the request and surrounding text.
    Separate what this reader already knows from what they need to understand or do next.
@@ -21,9 +18,10 @@ context for this document to be useful on its own.
    rewrite, new document, or unclear structure; use [examples](references/examples.md)
    when a tradeoff is hard to judge.
 
-Update the canonical owner and only the links or summaries that need to change. Document
-stable behavior; leave rapidly changing internals to code and tests. Remove migration-only
-instructions once the cutover is confirmed. If the text exposes a defect in code or
+Update each fact in its canonical document and revise affected links or summaries. Keep
+enough local context for the reader's task. Document stable behavior and leave rapidly changing
+internals to code and tests. Remove migration-only instructions once the cutover is confirmed.
+If the text exposes a defect in code or
 configuration, report it and fix it only within scope. Do not copy secrets or real identifiers
 from private examples, keep historical drafts, or change code to match the prose.
 
@@ -41,4 +39,3 @@ changelog entries for publication.
 ## Check
 
 Check names, paths, links, and claims that changed. Run the project's documentation checks.
-Do not start a separate rewrite pass for an edit that already reads clearly.

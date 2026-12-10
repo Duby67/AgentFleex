@@ -1,6 +1,6 @@
 ---
 name: fleex-index
-description: Find code or Markdown ranges in unfamiliar repositories or long files. Use when a directory map, outline, or symbol range helps narrow a read. Do not use for type-aware references, diagnostics, or refactoring.
+description: Find code and Markdown ranges using directory maps, outlines, or symbol search. Skip type-aware references, diagnostics, and refactoring.
 ---
 
 # Index
@@ -33,12 +33,8 @@ the line gives for their system.
 ## Accuracy
 
 Code symbols come from Universal Ctags when it is installed, otherwise from per-language line
-patterns; the first output line names the parser and why. Both use one kind vocabulary, and a
-function directly inside a type is a `method`. Shell heredocs are symbols named by their delimiter;
-text inside heredocs and Python triple-quoted strings never yields symbols. `--backend ctags` fails
-without Universal Ctags; `--backend patterns` skips it. Ranges ctags leaves open are closed by
-indentation. Markdown, TOML, and YAML top-level keys are always parsed exactly; code ranges are
-hints. Unusual formatting, macros, or generated code can hide or misplace a symbol: when a result is
-empty or surprising, fall back to a bounded search and read. `refs` matches text, so it includes
-comments and strings and misses aliased imports. Use an LSP or the language's own tools when they
-are available for type-aware references.
+patterns. The first output line identifies the parser. Use `--backend ctags` to require Universal
+Ctags or `--backend patterns` to skip it. Markdown, TOML, and YAML use their own parsers. Treat
+code ranges as hints. Verify empty or surprising results with a bounded search and read.
+`refs` matches text, including comments and strings, and misses aliased imports. Use an LSP
+or language tools for type-aware references.

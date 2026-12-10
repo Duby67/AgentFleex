@@ -22,8 +22,10 @@ plugin from the local marketplace.
 ## Checks
 
 - Tests: `uv run --locked python -m unittest discover -s tests`. CI runs them on Linux, macOS, and
-  Windows with Python 3.9 and the latest Python, with and without Universal Ctags.
-- Everything else: `uv run --locked pre-commit run --all-files`, the hooks in
+  Windows with Python 3.9 and the latest Python. Linux and macOS also run the suite with
+  Universal Ctags on the latest Python.
+- Skill validation: `uv run --locked python skills/fleex-skills/scripts/check.py`.
+- Pre-commit: `uv run --locked pre-commit run --all-files`, the hooks in
   [.pre-commit-config.yaml](../.pre-commit-config.yaml): Ruff, mypy, ShellCheck, markdownlint,
   yamllint, file hygiene, and the version check.
 

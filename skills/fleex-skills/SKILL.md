@@ -1,6 +1,6 @@
 ---
 name: fleex-skills
-description: Wire project skills into Claude Code, Codex, or Cursor and validate shared skill packages. Use when adding, moving, or removing skills that need to be discovered across these clients.
+description: Wire and validate project skill discovery in Claude Code, Codex, or Cursor when adding, moving, or removing skills.
 ---
 
 # Shared skills
@@ -14,6 +14,8 @@ guidance for package content. When setting up AgentFleex's shared layout, put pr
 - Keep local wiring out of Git and preserve tracked plugin distribution metadata.
 - Reference shared `fleex-*` skills from the plugin. When moving or deleting a skill, update
   its references and discovery paths together.
+- Install portable AgentFleex packages from the AgentFleex checkout with
+  `scripts/install_portable.py`. See `docs/CLIENTS.md` in that checkout for client setup.
 - For explicit-only skills, set `disable-model-invocation: true` in Claude Code frontmatter and
   `policy.allow_implicit_invocation: false` in Codex's `agents/openai.yaml`.
 

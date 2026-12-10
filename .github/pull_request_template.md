@@ -4,6 +4,8 @@
 
 ## Verification
 
+<!-- See docs/CONTRIBUTING.md#checks for commands. -->
+
 - [ ] Tests passed.
 - [ ] Pre-commit checks passed.
 - [ ] Skill validation passed.

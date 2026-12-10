@@ -23,7 +23,7 @@ across projects and choose files and workflows for each project's needs.
 
 Skills live in `skills/`, hooks in `hooks/`, and tests in `tests/`. Project rules are in
 [`AGENTS.md`](AGENTS.md); other project docs are in `docs/`. The
-[benchmark guide](benchmarks/README.md) covers measuring agent performance.
+[experimental benchmarks](benchmarks/README.md) measure agent performance.
 
 ## Installation
 
@@ -41,9 +41,13 @@ codex plugin marketplace add Duby67/AgentFleex
 codex plugin add agentfleex@agentfleex
 ```
 
+For Gemini CLI, Qwen Code, Kimi Code CLI, and OpenCode V2, see
+[portable skill installation](docs/CLIENTS.md).
+
 ## Skills
 
-Invoke the repository setup skill with `$fleex-repo` in Codex or `/fleex-repo` in Claude Code.
+Invoke the repository setup skill with `$fleex-repo` in Codex or
+`/agentfleex:fleex-repo` in Claude Code.
 
 | Skill | Owns | Invocation |
 | --- | --- | --- |
@@ -70,10 +74,14 @@ tooling before proposing changes. The first pass is read-only.
 
 ## Session handoff
 
-Ask `$fleex-context save` in Codex or invoke `fleex-context` with `save` in Claude Code.
-Use it when the next session will not have the original conversation. In that session,
-invoke the same skill with `load` from the same Git worktree. Use `clear` to remove the
-handoff. The skill needs Git, a committed HEAD, and Python 3.9 or later.
+Use a handoff when the next session will lack the original conversation. Run the commands
+from the same Git worktree. The skill needs Git, a committed HEAD, and Python 3.9 or later.
+
+| Action | Codex | Claude Code |
+| --- | --- | --- |
+| Save a handoff | `$fleex-context save` | `/agentfleex:fleex-context save` |
+| Load it in the next session | `$fleex-context load` | `/agentfleex:fleex-context load` |
+| Remove it | `$fleex-context clear` | `/agentfleex:fleex-context clear` |
 
 Each worktree has one brief in its local Git metadata, not in the tracked tree. No Git
 ignore rule, hook, or transcript scan is needed. A different branch cannot load the note;
@@ -110,9 +118,13 @@ and changelogs, tags the version, and publishes a GitHub release with notes from
 
 ## Hooks
 
-On the first whole-file read of a text file over 400 lines, Claude Code's `Read` hook returns an
-outline when one is available. Repeat the read to get the whole file. The hook needs Python on
-`PATH` and a private plugin data directory supplied by the client.
+When an outline is available, the Claude Code `Read` hook denies the first whole-file read of
+a text file over 400 lines and includes the outline in the denial message. This happens once
+per file per session. Use `offset` and `limit` to read a range, or repeat the request to read
+the whole file.
+
+The hook requires Python 3.9 or later and Git on `PATH`, a file inside a Git repository, and
+a private plugin data directory supplied by the client.
 
 ## Contributing
 
