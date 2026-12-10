@@ -5,7 +5,8 @@
 - Added the explicit `fleex-context` skill to save and load a compact handoff between
   sessions. The note stays in local Git metadata and adds no background work.
 - Prevented `fleex-context save` from overwriting another branch's handoff. Clarified
-  UTF-8 handling in PowerShell and what to record so the next session can resume.
+  UTF-8 handling in PowerShell and what to record so the next session can resume. The same
+  protection applies across different commits when HEAD is detached.
 - Added a local, read-only-by-default cleanup audit to `fleex-repo`. It distinguishes
   evidenced removal candidates from files with unknown consumers.
 - Added an explicit `fleex-repo` modernization review for legacy layout, duplicate skills,
