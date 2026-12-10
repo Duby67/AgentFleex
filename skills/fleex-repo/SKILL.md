@@ -23,6 +23,21 @@ Run only when the user explicitly names or selects `fleex-repo`. Never invoke it
 For any audit of an existing local checkout, read and surface applicable
 [recorded decisions](references/decisions.md) before recommending changes.
 
+## Preserve branch and version conventions
+
+When the task touches branches or versions, identify the project's existing practice first:
+
+- **Branches:** consult contribution rules, recent PR bases and branch names, and CI or
+  deployment filters. Preserve the default branch, task naming, and release flow independently.
+- **Versions:** consult release docs, recent tags, manifests, and publishing config. Preserve the
+  version scheme, tag format, version source, and bump rules that the project uses.
+- If evidence conflicts or is unavailable, state what is uncertain instead of assuming the
+  project has no convention. Use an applicable prior decision only while it fits current evidence.
+- If the project has no convention for a needed workflow, propose an optional default from the
+  [GitHub guide](references/github.md#default-branch-workflow) or
+  [release guide](references/release.md). Apply it only after agreement. Do not propose
+  adding release versioning to an intentionally unversioned project as part of a local review.
+
 ## Audit
 
 Audit without changing files or settings. Select the assets relevant to the requested workflows
@@ -68,8 +83,8 @@ update every link to it in the same change.
   verified project value. Merge with existing files or report differences.
 - When refreshing an existing repository, apply the agreed audit findings and preserve
   unrelated configuration and project-specific settings.
-- Keep the repository's established conventions. Use this skill's defaults only for workflows
-  agreed with the user during repository setup.
+- Adapt templates to the verified conventions. A template's branch names, version rules, or
+  merge settings are not evidence that the project should change them.
 - GitHub files and settings: [the GitHub guide](references/github.md). Versions, changelog, and
   releases: [the release guide](references/release.md); skip them for a repository with no
   releases.

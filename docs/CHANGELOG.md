@@ -10,7 +10,8 @@
   evidenced removal candidates from files with unknown consumers.
 - Added an explicit `fleex-repo` modernization review for legacy layout, duplicate skills,
   editor settings, and developer tooling. Approved project choices can be kept locally and
-  are surfaced in later reviews.
+  are surfaced in later reviews. Branch naming and versioning follow existing project
+  conventions; templates supply optional defaults only where needed.
 
 ## [0.5.0](https://github.com/Duby67/AgentFleex/releases/tag/0.5.0)
 
