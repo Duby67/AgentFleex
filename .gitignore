@@ -14,6 +14,8 @@ __pycache__/
 /.cursor/
 /.codex/
 /.gemini/
+/.kimi-code/
+/.qwen/
 /.aider/
 /.windsurf/
 /.opencode/

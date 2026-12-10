@@ -76,6 +76,50 @@ class ValidatorTest(unittest.TestCase):
         )
         return run.returncode, run.stdout.strip(), sorted(run.stderr.splitlines())
 
+    def install_portable(self, root: Path, client: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(SCRIPTS / "install_portable.py"), client, str(root)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+
+    def test_portable_client_catalogs_pass_validation(self) -> None:
+        for client, directory in (
+            ("gemini", ".gemini"),
+            ("qwen", ".qwen"),
+            ("kimi", ".kimi-code"),
+            ("opencode", ".opencode"),
+        ):
+            with self.subTest(client=client):
+                root = self.repository({})
+                target = root / directory / "skills"
+                installed = self.install_portable(root, client)
+                self.assertEqual(installed.returncode, 0, installed.stderr)
+                for source in (ROOT / "skills").glob("*/SKILL.md"):
+                    installed_skill = target / source.parent.name / "SKILL.md"
+                    if client == "gemini" and source.parent.name in {"fleex-context", "fleex-repo"}:
+                        self.assertFalse(installed_skill.exists())
+                    else:
+                        self.assertEqual(
+                            installed_skill.read_text(encoding="utf-8"),
+                            source.read_text(encoding="utf-8"),
+                        )
+                self.assertEqual(self.run_check(root), (0, "check: ok", []))
+                retry = self.install_portable(root, client)
+                self.assertEqual(retry.returncode, 1)
+                self.assertIn("already exists", retry.stderr)
+
+    def test_gemini_rejects_shared_manual_skill_before_installation(self) -> None:
+        root = self.repository(
+            {".agents/skills/fleex-context/SKILL.md": "# Existing shared skill\n"}
+        )
+        result = self.install_portable(root, "gemini")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("already discoverable", result.stderr)
+        self.assertFalse((root / ".gemini").exists())
+
     def test_reports_each_error(self) -> None:
         code, _, errors = self.run_check(self.repository(BROKEN))
         self.assertEqual(code, 1)

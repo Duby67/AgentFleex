@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Fix invalid `fleex-agents` metadata and shorten skill descriptions to reduce selection context.
+- Install AgentFleex skills in Gemini CLI, Qwen Code, Kimi Code CLI, and OpenCode V2
+  from a single source. Gemini receives only the skills it can register for automatic use.
 
 ## [0.6.0](https://github.com/Duby67/AgentFleex/releases/tag/0.6.0)
 

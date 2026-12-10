@@ -41,6 +41,9 @@ codex plugin marketplace add Duby67/AgentFleex
 codex plugin add agentfleex@agentfleex
 ```
 
+For Gemini CLI, Qwen Code, Kimi Code CLI, and OpenCode V2, see
+[portable skill installation](docs/CLIENTS.md).
+
 ## Skills
 
 Invoke the repository setup skill with `$fleex-repo` in Codex or `/fleex-repo` in Claude Code.
