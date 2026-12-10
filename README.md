@@ -53,12 +53,24 @@ references are read only when the skill is used. Skills marked explicit run only
 | [fleex-docs](./skills/fleex-docs/SKILL.md) | Human docs and the [backlog](./skills/fleex-docs/references/todo.md) | automatic |
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
 | [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
+| [fleex-context](./skills/fleex-context/SKILL.md) | Compact local handoff between sessions in one Git worktree | explicit |
 | [fleex-repo](./skills/fleex-repo/SKILL.md) | Local cleanup audit, GitHub setup and refresh, and release workflows | explicit |
 
 Use the project's configured checks at the pre-commit and CI checkpoints.
 
 For a local cleanup audit, invoke `fleex-repo` with `cleanup` (for example,
 `$fleex-repo cleanup` in Codex). It proposes changes without applying them.
+
+## Session handoff
+
+Ask `$fleex-context save` in Codex or invoke `fleex-context` with `save` in Claude Code.
+Use it when the next session will not have the original conversation. In that session,
+invoke the same skill with `load` from the same Git worktree. Use `clear` to remove the
+handoff. The skill needs Git, a committed HEAD, and Python 3.9 or later.
+
+Each worktree has one brief in its local Git metadata, not in the tracked tree. No Git
+ignore rule, hook, or transcript scan is needed. A different branch cannot load the note;
+a different HEAD or dirty worktree requires a targeted review before continuing.
 
 ## Layout for repositories configured by AgentFleex
 
