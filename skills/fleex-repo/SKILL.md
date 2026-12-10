@@ -1,13 +1,48 @@
 ---
 name: fleex-repo
-description: Explicitly invoked setup of new GitHub repositories or audit and refresh of existing repositories against AgentFleex assets and conventions.
+description: Explicit repository setup, modernization and cleanup reviews, GitHub setup, and release maintenance.
 disable-model-invocation: true
 ---
 
 # Repository
 
 Apply shared organization principles to the repository's actual needs and existing conventions.
-GitHub only.
+
+## Choose a route
+
+Run only when the user explicitly names or selects `fleex-repo`. Never invoke it automatically.
+
+- **Set up a new or partially configured repository:** start with the audit below.
+- **Modernize an old repository:** use the [local modernization review](references/modernize.md).
+  An explicit request to review and modernize the repository selects this route without a
+  special command. Review first; do not write files, install templates, or change GitHub settings.
+- **Only find obsolete files:** use the [local cleanup guide](references/cleanup.md).
+- **Set up or refresh GitHub workflows and settings:** use the remaining sections below. Do not
+  turn a local review into GitHub setup or a release.
+- **One area or runtime performance:** keep the narrower scope and defer to the relevant owner.
+
+For any audit of an existing local checkout, read and surface applicable
+[recorded decisions](references/decisions.md) before recommending changes.
+
+During setup, refresh, or modernization, use the [bootstrap guide](references/bootstrap.md)
+automatically for confirmed gaps in the requested workflows. A request using the word
+`bootstrap` follows the same setup cycle. Keep cleanup-only and review-only work within
+the requested scope.
+
+## Preserve branch and version conventions
+
+When the task touches branches or versions, identify the project's existing practice first:
+
+- **Branches:** consult contribution rules, recent PR bases and branch names, and CI or
+  deployment filters. Preserve the default branch, task naming, and release flow independently.
+- **Versions:** consult release docs, recent tags, manifests, and publishing config. Preserve the
+  version scheme, tag format, version source, and bump rules that the project uses.
+- If evidence conflicts or is unavailable, state what is uncertain instead of assuming the
+  project has no convention. Use an applicable prior decision only while it fits current evidence.
+- If the project has no convention for a needed workflow, propose an optional default from the
+  [GitHub guide](references/github.md#default-branch-workflow) or
+  [release guide](references/release.md). Apply it only after agreement. Do not propose
+  adding release versioning to an intentionally unversioned project as part of a local review.
 
 ## Audit
 
@@ -50,12 +85,13 @@ update every link to it in the same change.
 ## Apply
 
 - Show the plan (files to add or move, settings to change) and apply it after the user agrees.
-- Select templates from `assets/` for the agreed workflows. Replace each placeholder with a
+- Select templates for the agreed workflows from `assets/` or the agreed bootstrap source.
+  Replace each placeholder with a
   verified project value. Merge with existing files or report differences.
 - When refreshing an existing repository, apply the agreed audit findings and preserve
   unrelated configuration and project-specific settings.
-- Keep the repository's established conventions. Use this skill's defaults only for workflows
-  agreed with the user during repository setup.
+- Adapt templates to the verified conventions. A template's branch names, version rules, or
+  merge settings are not evidence that the project should change them.
 - GitHub files and settings: [the GitHub guide](references/github.md). Versions, changelog, and
   releases: [the release guide](references/release.md); skip them for a repository with no
   releases.

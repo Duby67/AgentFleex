@@ -1,14 +1,19 @@
 # Releases
 
-Use the project's established release process. Offer the mechanism below when release setup is
-requested and the project has no versioning workflow. Projects without releases can stay unversioned.
+Keep the project's established scheme, tag syntax, version source, and release triggers.
+Calendar versions, prefixed tags, or another documented version source are not migration candidates
+just because they differ from the defaults below. Use the project's release tools when they exist.
+
+The sections below describe an optional default for a project that needs releases but has no
+versioning workflow yet. Projects without releases can stay unversioned.
 
 Document the adopted process in a dedicated project file and link it from `AGENTS.md` for release
 work. A request to prepare a release or release PR can imply a version bump. Ask before bumping
 a version on the agent's own initiative. Preparing a release and opening its PR are separate actions.
 
 With this default, merging the release PR into `main` tags the version and publishes the changelog
-notes. Fix release bugs on `develop` and ship them with the next patch.
+notes. Preserve a project's dedicated release notes source when it has one. Fix release bugs
+on `develop` and ship them with the next patch.
 
 ## Versions
 
@@ -24,8 +29,8 @@ notes. Fix release bugs on `develop` and ship them with the next patch.
 
 `docs/CHANGELOG.md` starts with `## Unreleased`, then one
 `## [x.y.z](https://github.com/<owner>/<repo>/releases/tag/x.y.z)` section per release, newest
-first. Record user-visible changes under `## Unreleased` as the problem solved and resulting
-behavior.
+first. Record only user-visible changes under `## Unreleased` as the problem solved and
+resulting behavior. Follow the documentation owner for changelog content.
 
 ## Mechanism
 
