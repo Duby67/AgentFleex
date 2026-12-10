@@ -1,6 +1,6 @@
 {
   "name": "agentfleex",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Skills for code navigation, agent rules, shared skills, docs, checks, and releases.",
   "author": {
     "name": "Duby67"
