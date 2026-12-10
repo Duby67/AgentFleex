@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import json
 import os
 import subprocess
 import sys
 import tempfile
+from io import TextIOWrapper
 from pathlib import Path
 from typing import Any
 
@@ -58,11 +60,11 @@ def read_record(note: Path) -> dict[str, Any]:
     except FileNotFoundError as error:
         raise ValueError("No handoff for this worktree; run save first") from error
     if len(data) > MAX_RECORD_BYTES:
-        raise ValueError("Stored handoff is too large; use clear or save a new handoff")
+        raise ValueError("Stored handoff is too large; use clear to remove it before saving again")
     try:
         record = json.loads(data)
     except ValueError as error:
-        raise ValueError("Stored handoff is unreadable; use clear or save a new handoff") from error
+        raise ValueError("Stored handoff is unreadable; use clear before saving again") from error
     if (
         not isinstance(record, dict)
         or record.get("schema") != SCHEMA
@@ -71,7 +73,7 @@ def read_record(note: Path) -> dict[str, Any]:
         or not record["brief"].strip()
         or len(record["brief"].encode("utf-8")) > MAX_BRIEF_BYTES
     ):
-        raise ValueError("Invalid handoff format; use clear or save a new handoff")
+        raise ValueError("Invalid handoff format; use clear to remove it before saving again")
     return record
 
 
@@ -87,10 +89,15 @@ def save(root: Path, note: Path) -> None:
     if len(encoded) > MAX_RECORD_BYTES:
         raise ValueError("Handoff metadata is too large; no handoff saved")
     if note.exists():
-        with note.open("rb") as stream:
-            if stream.read(MAX_RECORD_BYTES + 1) == encoded:
-                print("Handoff unchanged.")
-                return
+        previous = read_record(note)
+        if previous["root"] != record["root"] or previous["branch"] != record["branch"]:
+            raise ValueError(
+                "Handoff belongs to a different worktree path or branch; "
+                "left it unchanged. Use clear only if you intend to discard it."
+            )
+        if previous == record:
+            print("Handoff unchanged.")
+            return
 
     temporary: Path | None = None
     try:
@@ -98,6 +105,13 @@ def save(root: Path, note: Path) -> None:
             temporary = Path(f.name)
             f.write(encoded)
         temporary.replace(note)
+    except OSError as error:
+        if error.errno not in (errno.EACCES, errno.EPERM, errno.EROFS):
+            raise
+        raise ValueError(
+            "Cannot write to local Git metadata; check filesystem or sandbox permissions. "
+            "No handoff saved."
+        ) from error
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
@@ -110,7 +124,7 @@ def load(root: Path, note: Path) -> None:
         raise ValueError("Handoff belongs to a different worktree path; review before replacing it")
     current = snapshot()
     if current["branch"] != record["branch"]:
-        raise ValueError("Handoff was saved on a different branch; switch back or save a new one")
+        raise ValueError("Handoff was saved on a different branch; switch back to load it")
     if current["head"] != record["head"]:
         print("Review required: HEAD changed since the handoff.")
     if current["dirty"] or record["dirty"]:
@@ -125,6 +139,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("save", "load", "clear"))
     args = parser.parse_args()
+    if isinstance(sys.stdout, TextIOWrapper) and not sys.stdout.isatty():
+        # Windows pipes can default to a legacy code page.
+        sys.stdout.reconfigure(encoding="utf-8")
     try:
         root, note = worktree_note()
         if args.action == "save":

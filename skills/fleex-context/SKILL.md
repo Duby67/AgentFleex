@@ -17,20 +17,36 @@ when it has one; otherwise use an available Python interpreter. Do not install d
 ## Save
 
 Use `context.py save` and pass a short Markdown brief on standard input, not as an argument.
-Send UTF-8 input; on Windows PowerShell, check the native pipe output encoding.
+Send UTF-8 input. In PowerShell, set the native pipe encoding for this call. Here,
+`$Brief` holds the Markdown and `$ContextScript` is the path to the bundled script:
+
+```powershell
+$PreviousEncoding = $OutputEncoding
+try {
+    $OutputEncoding = [System.Text.UTF8Encoding]::new($False)
+    $Brief | python $ContextScript save
+} finally {
+    $OutputEncoding = $PreviousEncoding
+}
+```
+
 Use what is available in the conversation plus targeted checks when needed. Do not scan
 transcripts, tool logs, or unrelated files. Include only information the next session needs:
 
 - Current goal and scope, and decisions or constraints not recoverable from project files.
 - Changes worth orienting to, with relative paths instead of copied code or diffs.
 - Checks actually run, their relevant outcome, and anything still unverified.
-- A failed approach only if it would otherwise be retried, plus the next concrete action.
+- One next action with a starting path, symbol, or command. Note a failed approach only
+  if that detail would prevent the next session from repeating it.
 
 Aim for 250–500 tokens; shorter is better. The helper rejects a brief over 4 KiB, rather
 than truncating it. Omit secrets, private data, long output, and details the next session
 can retrieve cheaply. If earlier context is unavailable, state what is missing. If there
 is nothing worth carrying forward, tell the user and leave any previous handoff alone.
-Saving replaces the single handoff for this worktree; it never appends history.
+Saving replaces the single handoff for this worktree only if the path and branch match.
+If a note belongs to another branch or cannot be read, leave it in place. Use `clear`
+only if the user explicitly asks to discard it. If the sandbox blocks writes to Git
+metadata, report that the note was not saved; do not write it elsewhere.
 
 ## Load
 
