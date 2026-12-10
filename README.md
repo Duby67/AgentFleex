@@ -18,11 +18,9 @@ across projects and choose files and workflows for each project's needs.
 
 ## AgentFleex repository
 
-| Area | Role |
-| --- | --- |
-| Project | The repository's own rules, configuration, and documentation, including `AGENTS.md`, `README.md`, and `docs/`. |
-| Tests and benchmarks | Tests in `tests/` verify behavior. Future benchmarks will measure how features affect agent work, including token consumption and action counts. |
-| Plugin | The repository's main product for Claude Code and Codex, with its skills in `skills/`, hooks in `hooks/`, and client distribution metadata. |
+Skills live in `skills/`, hooks in `hooks/`, and tests in `tests/`. Project rules are in
+[`AGENTS.md`](AGENTS.md); other project docs are in `docs/`. Planned benchmarks will measure
+token use and action counts.
 
 ## Installation
 

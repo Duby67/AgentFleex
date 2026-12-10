@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Updated `fleex-docs` to cut information readers already have while preserving conditions,
+  exceptions, and verification status. Added examples for README, changelog, PR, and how-to text.
 - Added the explicit `fleex-context` skill to save and load a compact handoff between
   sessions. The note stays in local Git metadata and adds no background work.
 - Prevented `fleex-context save` from overwriting another branch's handoff. Clarified
