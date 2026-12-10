@@ -6,4 +6,5 @@
 
 <!-- Keep only checks that apply to this PR. -->
 - [ ] Tests passed.
-- [ ] Lint and formatting checks passed.
+- [ ] Pre-commit checks passed.
+- [ ] Skill validation passed.

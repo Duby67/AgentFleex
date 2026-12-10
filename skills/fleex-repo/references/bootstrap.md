@@ -15,7 +15,10 @@ gaps. Audit even an empty directory or a Git repository without a first commit.
    user. If that directory is unavailable, report the access problem. If the directory is
    available but lacks a relevant template, identify any suitable bundled asset as an option
    in the plan. When no directory was supplied, use relevant bundled assets. In an empty
-   repository, consider the complete set of requested workflows for this plan.
+   repository, consider the complete set of requested workflows for this plan. When a PR
+   template is needed, use the [bundled checklist](../assets/github/pull_request_template.md)
+   if no user template covers it. Keep only verification items the target project runs and
+   match their names to its checks.
 4. Show the source and destination for each proposed addition, any changes to existing files,
    unresolved template values, and any GitHub settings to confirm. Apply the agreed plan
    through the [repository apply and check steps](../SKILL.md#apply). Recheck the relevant
