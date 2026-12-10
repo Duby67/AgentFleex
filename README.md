@@ -40,11 +40,14 @@ codex plugin marketplace add Duby67/AgentFleex
 codex plugin add agentfleex@agentfleex
 ```
 
+For Gemini CLI, Qwen Code, Kimi Code CLI, and OpenCode, use the
+[portable skill installation](docs/CLIENTS.md). It does not install plugin hooks.
+
 ## Skills
 
-Both clients find a skill by its `description`, which goes into every request; the body and its
-references are read only when the skill is used. Skills marked explicit run only as
-`$<skill>` (Codex) or `/<skill>` (Claude Code), so their descriptions cost no context.
+Claude Code and Codex use the skill's `description` for discovery. The body and references
+load when the skill is used. Explicit skills run as `$<skill>` in Codex or `/<skill>` in
+Claude Code; their descriptions stay out of automatic discovery.
 
 | Skill | Owns | Invocation |
 | --- | --- | --- |
