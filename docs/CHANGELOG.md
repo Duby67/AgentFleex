@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix invalid `fleex-agents` metadata and shorten skill descriptions to reduce selection context.
+
 ## [0.6.0](https://github.com/Duby67/AgentFleex/releases/tag/0.6.0)
 
 - `fleex-repo` supplies short PR verification checklists and single-field issue forms.

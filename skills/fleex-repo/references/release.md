@@ -40,11 +40,11 @@ Copy `../scripts/release.py` to `.github/scripts/release.py`; it needs Python 3.
 - `release.py sync` copies the version to the manifests.
 - A local pre-commit hook runs `release.py check` when the version source, a manifest, or a
   changelog changes: manifests match, the headings are valid, and the version has a section.
-- The `version` job in CI runs `release.py check --release` on a pull request into `main`: the
-  source branch is the release source, `## Unreleased` is empty, the version has notes, and the
-  version is above the latest tag and untagged.
-- The `release` job repeats that check on the push to `main`, then tags the version and publishes
-  the release with `release.py notes`.
+- On a release PR, CI checks its source branch before running `release.py check --release`.
+  The script checks manifest versions, release notes, that no entries remain under `## Unreleased`,
+  and that the version is above the latest tag and untagged.
+- On the push to `main`, the release job reruns the script's checks, then tags the version and
+  publishes the release.
 
 ## Making a release
 

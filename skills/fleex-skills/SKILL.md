@@ -1,6 +1,6 @@
 ---
 name: fleex-skills
-description: Wire project skills into Claude Code, Codex, or Cursor and validate shared skill packages. Use when adding, moving, or removing skills that need to be discovered across these clients.
+description: Wire and validate project skill discovery in Claude Code, Codex, or Cursor when adding, moving, or removing skills.
 ---
 
 # Shared skills

@@ -1,6 +1,6 @@
 ---
 name: fleex-hygiene
-description: Diagnose and fix lint, formatting, and type-check failures using the project's configured checks. Use for reported diagnostics, verification before a commit or PR, or explicit requests to set up tooling.
+description: Run or fix configured lint, formatting, and type checks for diagnostics or before a commit or PR. Set up checks on request.
 ---
 
 # Hygiene

@@ -17,18 +17,7 @@ when it has one; otherwise use an available Python interpreter. Do not install d
 ## Save
 
 Use `context.py save` and pass a short Markdown brief on standard input, not as an argument.
-Send UTF-8 input. In PowerShell, set the native pipe encoding for this call. Here,
-`$Brief` holds the Markdown and `$ContextScript` is the path to the bundled script:
-
-```powershell
-$PreviousEncoding = $OutputEncoding
-try {
-    $OutputEncoding = [System.Text.UTF8Encoding]::new($False)
-    $Brief | python $ContextScript save
-} finally {
-    $OutputEncoding = $PreviousEncoding
-}
-```
+Send UTF-8 input. In PowerShell, use the [native pipe encoding example](references/powershell.md).
 
 Use what is available in the conversation plus targeted checks when needed. Do not scan
 transcripts, tool logs, or unrelated files. Include only information the next session needs:
@@ -45,9 +34,8 @@ can retrieve cheaply. If earlier context is unavailable, state what is missing. 
 is nothing worth carrying forward, tell the user and leave any previous handoff alone.
 Saving replaces the single handoff only if the worktree and branch match, or at the same
 commit when detached. If a note belongs to a different checkout state or cannot be read,
-leave it in place. Use `clear`
-only if the user explicitly asks to discard it. If the sandbox blocks writes to Git
-metadata, report that the note was not saved; do not write it elsewhere.
+leave it in place. If the sandbox blocks writes to Git metadata, report that the note was
+not saved and leave it in place.
 
 ## Load
 

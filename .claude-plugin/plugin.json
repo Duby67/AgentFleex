@@ -1,7 +1,7 @@
 {
   "name": "agentfleex",
   "version": "0.6.0",
-  "description": "Skills for focused code navigation and maintaining agent rules, shared skills, documentation, checks, and release workflows using each repository's conventions.",
+  "description": "Skills for code navigation, agent rules, shared skills, docs, checks, and releases.",
   "author": {
     "name": "Duby67"
   },
