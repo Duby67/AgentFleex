@@ -57,6 +57,30 @@ telemetry. Pass `-` to read JSON from standard input.
 - Recovery closes the CLI after a planning turn and resumes its saved session to implement the
   fix. It measures session continuation at a turn boundary. Both turns count toward the result.
 
+## Fresh-session handoff
+
+```bash
+uv run --locked python benchmarks/run.py --model MODEL --case handoff --case handoff-stale --repeats 3 --format markdown
+```
+
+Both variants use the same committed fixture, Codex model, tools, and `fleex-context` installation.
+The first session investigates a production bug without changing files. In the handoff variant,
+its final reply is a short brief; the runner writes the brief with the real save helper. This
+deliberate distinction avoids granting the agent additional access to Git metadata. The second
+session starts fresh in both variants, without passing a session ID or transcript. It gets the
+same fix request, plus an explicit load request in the handoff variant.
+
+- **handoff:** the production entry point stays in place.
+- **handoff-stale:** an intervening commit moves the active implementation while leaving the old
+  one in place. The same change is applied to both variants after the investigation.
+
+An independent check tests behavior and rejects changes outside the active implementation.
+JSON reports patch correctness separately from observed note loading. Tokens and tool calls
+include both sessions, with a per-session breakdown under `phases`. Wall time also includes
+the local save and fixture update. Compare success before costs; one pair is a smoke test,
+not evidence of savings. This does not measure native resume, automatic startup notices,
+or whether the live agent can write to Git metadata.
+
 ## Read hook replay
 
 Replay the actual hook in a fresh session for each sample. The three source files come from

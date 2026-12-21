@@ -142,7 +142,8 @@ def agent_report(result: Row) -> str:
     cases = result["by_case"]
     treatment = result.get("comparison_variant", "skills")
     is_hook = treatment == "hook"
-    treatment_label = "With hook" if is_hook else "With skills"
+    is_handoff = set(cases) <= {"handoff", "handoff-stale"}
+    treatment_label = "With hook" if is_hook else "With handoff" if is_handoff else "With skills"
     variants = ("baseline", treatment)
     attempts = {
         variant: [row for row in result["attempts"] if row["variant"] == variant]
@@ -166,6 +167,8 @@ def agent_report(result: Row) -> str:
         verdict = "Samples have different attempt counts. Treat the totals as descriptive."
     elif is_hook and any(row["error"] for row in result["attempts"]):
         verdict = "Hook benefit is inconclusive. At least one attempt had an execution error."
+    elif is_handoff and any(row["error"] for row in result["attempts"]):
+        verdict = "Handoff benefit is inconclusive. At least one attempt had an execution error."
     elif regressions:
         verdict = f"Success fell in {', '.join(regressions)}. Efficiency does not offset that drop."
     elif is_hook and not hook_fired:

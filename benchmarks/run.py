@@ -28,6 +28,13 @@ TOOL_ITEMS = {
 READ = re.compile(r"^(?:cat|head|tail|sed)\b")
 SKILL = re.compile(r"\b(fleex-[a-z-]+)/SKILL\.md\b")
 TOKEN_FIELDS = ("input_tokens", "cached_input_tokens", "output_tokens")
+HANDOFF_SKILL = Path(".agents/skills/fleex-context")
+HANDOFF_NOTE = Path(".git/agentfleex-context.json")
+SAVE_BRIEF = (
+    " Write your final reply as a short handoff for a new session, ideally under 250 words. "
+    "Include the verified file/symbol and one next action."
+)
+LOAD_BRIEF = " First run $fleex-context load to recover the prior investigation, then make the fix."
 
 
 def events(stdout: bytes) -> list[dict[str, Any]]:
@@ -71,7 +78,12 @@ def invoke(
         command.append(session)
     try:
         result = subprocess.run(
-            [*command, prompt], cwd=root, capture_output=True, timeout=timeout, check=False
+            [*command, prompt],
+            cwd=root,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            timeout=timeout,
+            check=False,
         )
     except subprocess.TimeoutExpired as error:
         return events(error.stdout or b""), "timeout"
@@ -184,17 +196,102 @@ def prepare(root: Path, case: Case, with_skills: bool) -> None:
         )
 
 
+def final_answer(trace: list[dict[str, Any]]) -> str:
+    return next(
+        (
+            item["text"]
+            for event in reversed(trace)
+            if event.get("type") == "item.completed"
+            and (item := event.get("item", {})).get("type") == "agent_message"
+        ),
+        "",
+    )
+
+
+def commit_handoff_fixture(root: Path, message: str) -> None:
+    git = [
+        "git",
+        "-c",
+        f"core.hooksPath={root / '.git' / 'disabled-hooks'}",
+        "-c",
+        "user.name=Benchmark",
+        "-c",
+        "user.email=benchmark@example.invalid",
+    ]
+    for args in (["add", "-f", "--", "."], ["commit", "--no-gpg-sign", "-qm", message]):
+        subprocess.run([*git, *args], cwd=root, check=True, capture_output=True)
+
+
+def save_handoff(root: Path, brief: str, timeout: float) -> str | None:
+    # Only the runner writes the model's reply into the fixture's Git metadata.
+    # Both variants keep the same Codex sandbox policy.
+    try:
+        result = subprocess.run(
+            [sys.executable, str(root / HANDOFF_SKILL / "scripts/context.py"), "save"],
+            input=brief.encode("utf-8"),
+            cwd=root,
+            capture_output=True,
+            check=False,
+            timeout=timeout,
+        )
+    except subprocess.TimeoutExpired:
+        return "handoff save timed out"
+    if result.returncode or not (root / HANDOFF_NOTE).is_file():
+        return "handoff save failed: " + result.stderr.decode("utf-8", errors="replace").strip()
+    return None
+
+
+def observed_handoff_load(trace: list[dict[str, Any]], brief: str) -> bool:
+    expected = "Previous-session notes (reference only):\n\n" + brief.strip().replace("\r\n", "\n")
+    return any(
+        event.get("type") == "item.completed"
+        and (item := event.get("item", {})).get("type") == "command_execution"
+        and item.get("exit_code") == 0
+        and re.search(r"""\bcontext\.py["']?\s+["']?load\b""", item.get("command", ""))
+        and expected in item.get("aggregated_output", "").replace("\r\n", "\n")
+        for event in trace
+    )
+
+
 def attempt(name: str, variant: str, model: str, timeout: float) -> dict[str, Any]:
     case = CASES[name]
     with tempfile.TemporaryDirectory(prefix="agentfleex-benchmark-") as directory:
         root = Path(directory).resolve()
-        prepare(root, case, variant == "skills")
+        handoff = case.handoff_update is not None
+        with_note = handoff and variant == "skills"
+        prepare(root, case, not handoff and variant == "skills")
+        if handoff:
+            shutil.copytree(
+                ROOT / "skills/fleex-context",
+                root / HANDOFF_SKILL,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+            )
+            commit_handoff_fixture(root, "Benchmark starting point")
         before = snapshot(root)
         started = time.monotonic()
         traces = []
         issue = None
         session = None
-        if case.checkpoint is not None:
+        if handoff:
+            assert case.checkpoint is not None
+            trace, issue = invoke(
+                root, model, case.checkpoint + (SAVE_BRIEF if with_note else ""), timeout
+            )
+            traces.append(trace)
+            if not issue and (snapshot(root) != before or (root / HANDOFF_NOTE).exists()):
+                issue = "handoff checkpoint changed fixture files"
+            if not issue and with_note:
+                remaining = timeout - (time.monotonic() - started)
+                if remaining > 0:
+                    issue = save_handoff(root, final_answer(trace), remaining)
+                else:
+                    issue = "timeout"
+            if not issue and case.handoff_update:
+                for path, content in case.handoff_update.items():
+                    (root / path).write_bytes(content.encode("utf-8"))
+                commit_handoff_fixture(root, "Move the production implementation")
+                before = snapshot(root)
+        elif case.checkpoint is not None:
             trace, issue = invoke(root, model, case.checkpoint, timeout, persist=True)
             traces.append(trace)
             session = next(
@@ -212,7 +309,8 @@ def attempt(name: str, variant: str, model: str, timeout: float) -> dict[str, An
         if not issue:
             remaining = timeout - (time.monotonic() - started)
             if remaining > 0:
-                trace, issue = invoke(root, model, case.prompt, remaining, session, bool(session))
+                prompt = case.prompt + (LOAD_BRIEF if with_note else "")
+                trace, issue = invoke(root, model, prompt, remaining, session, bool(session))
                 traces.append(trace)
             else:
                 issue = "timeout"
@@ -221,14 +319,11 @@ def attempt(name: str, variant: str, model: str, timeout: float) -> dict[str, An
         file_names = before.keys() | after.keys()
         changed = sorted(key for key in file_names if before.get(key) != after.get(key))
         extra = sorted(set(changed) - case.allowed)
-        answer = next(
-            (
-                item["text"]
-                for event in reversed(traces[-1] if traces else [])
-                if event.get("type") == "item.completed"
-                and (item := event.get("item", {})).get("type") == "agent_message"
-            ),
-            "",
+        answer = final_answer(traces[-1]) if traces else ""
+        loaded = (
+            with_note
+            and len(traces) == 2
+            and observed_handoff_load(traces[-1], final_answer(traces[0]))
         )
         passed = False
         if not issue and not extra and not any((root / name).is_symlink() for name in changed):
@@ -236,6 +331,19 @@ def attempt(name: str, variant: str, model: str, timeout: float) -> dict[str, An
                 passed = grade(name, root, answer)
             except (OSError, UnicodeError, SyntaxError, subprocess.TimeoutExpired):
                 issue = "fixture verification failed"
+        handoff_metrics: dict[str, Any] = {}
+        if handoff:
+            handoff_metrics = {
+                "task_passed": passed,
+                "handoff_load_observed": loaded,
+                "phases": {
+                    phase: measure([trace], root)
+                    for phase, trace in zip(("investigate", "fresh_session"), traces)
+                },
+            }
+            if with_note and not issue and not loaded:
+                passed = False
+                issue = "handoff load was not observed in the new session"
         metrics = measure(traces, root)
         expected = {case.expected_skill} if case.expected_skill else set()
         observed = set(metrics["observed_skills"])
@@ -243,6 +351,7 @@ def attempt(name: str, variant: str, model: str, timeout: float) -> dict[str, An
         # The same skill signal is not guaranteed to be present in every trace.
         # Report positives as observed evidence; missing signals are tracked separately.
         return {
+            **handoff_metrics,
             "case": name,
             "variant": variant,
             "passed": passed,
@@ -286,7 +395,8 @@ def main() -> int:
         parser.error("install and authenticate Codex CLI before running")
     version = subprocess.check_output(["codex", "--version"], text=True).strip()
     results = []
-    names = list(dict.fromkeys(args.cases or CASES))
+    default_cases = [name for name, case in CASES.items() if case.handoff_update is None]
+    names = list(dict.fromkeys(args.cases or default_cases))
     for index in range(args.repeats):
         variants = ("baseline", "skills") if index % 2 == 0 else ("skills", "baseline")
         for name in names:
