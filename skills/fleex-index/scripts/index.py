@@ -178,8 +178,8 @@ TYPES = {
     "union",
 }
 INSTALL_CTAGS = (
-    "for exact symbols install Universal Ctags: apt install universal-ctags, "
-    "brew install universal-ctags, or winget install UniversalCtags.Ctags"
+    "for exact symbols install Universal Ctags: apt install universal-ctags "
+    "or winget install UniversalCtags.Ctags"
 )
 MARKUP = {".md", ".markdown", ".mdx", ".toml", ".yaml", ".yml"}
 SKIPPED = {".json", ".lock", ".svg", ".csv", ".txt", ".log", ".rst"}
