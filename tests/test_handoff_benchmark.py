@@ -6,6 +6,7 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
@@ -26,6 +27,19 @@ def trace_with_reply(reply: str) -> list[dict[str, object]]:
 
 
 class HandoffBenchmarkTest(unittest.TestCase):
+    def test_load_requires_the_saved_brief_and_load_command(self) -> None:
+        item = {
+            "type": "command_execution",
+            "exit_code": 0,
+            "command": 'python "scripts/context.py" load',
+            "aggregated_output": "Previous-session notes (reference only):\r\n\r\nSaved note",
+        }
+        trace: list[dict[str, Any]] = [{"type": "item.completed", "item": item}]
+        self.assertTrue(runner.observed_handoff_load(trace, "Saved note"))
+        self.assertFalse(runner.observed_handoff_load(trace, "Different note"))
+        item["command"] = "cat scripts/context.py"
+        self.assertFalse(runner.observed_handoff_load(trace, "Saved note"))
+
     def attempt(
         self,
         case: str,

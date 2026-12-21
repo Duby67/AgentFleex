@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Benchmark fresh-session handoffs with both current and stale notes. Count a load only when
+  the trace shows a successful `context.py load` and the saved brief.
+
 ## [0.6.1](https://github.com/Duby67/AgentFleex/releases/tag/0.6.1)
 
 - Fix invalid `fleex-agents` metadata and shorten skill descriptions to reduce selection context.

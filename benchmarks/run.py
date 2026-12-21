@@ -241,13 +241,14 @@ def save_handoff(root: Path, brief: str, timeout: float) -> str | None:
     return None
 
 
-def observed_handoff_load(trace: list[dict[str, Any]]) -> bool:
+def observed_handoff_load(trace: list[dict[str, Any]], brief: str) -> bool:
+    expected = "Previous-session notes (reference only):\n\n" + brief.strip().replace("\r\n", "\n")
     return any(
         event.get("type") == "item.completed"
         and (item := event.get("item", {})).get("type") == "command_execution"
         and item.get("exit_code") == 0
-        and "context.py" in item.get("command", "")
-        and "Previous-session notes (reference only):" in item.get("aggregated_output", "")
+        and re.search(r"""\bcontext\.py["']?\s+["']?load\b""", item.get("command", ""))
+        and expected in item.get("aggregated_output", "").replace("\r\n", "\n")
         for event in trace
     )
 
@@ -319,7 +320,11 @@ def attempt(name: str, variant: str, model: str, timeout: float) -> dict[str, An
         changed = sorted(key for key in file_names if before.get(key) != after.get(key))
         extra = sorted(set(changed) - case.allowed)
         answer = final_answer(traces[-1]) if traces else ""
-        loaded = with_note and len(traces) == 2 and observed_handoff_load(traces[-1])
+        loaded = (
+            with_note
+            and len(traces) == 2
+            and observed_handoff_load(traces[-1], final_answer(traces[0]))
+        )
         passed = False
         if not issue and not extra and not any((root / name).is_symlink() for name in changed):
             try:
