@@ -11,6 +11,8 @@ and meaningful exceptions with their exact triggers. Drop “Run tests carefully
 
 When asked to shorten, edit only `AGENTS.md` directly. Delete duplicates, generic advice,
 reminders of built-in behavior, skill lists, one-off requests, and obvious repository facts.
+Omit rules already enforced by configuration or tools unless Codex needs them to make a
+decision before the check runs.
 Replace repeated procedures with a trigger and a verified link to the current source.
 
 Remove obsolete rules when a completed migration or active replacement confirms retirement.

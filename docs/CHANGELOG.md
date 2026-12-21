@@ -3,7 +3,8 @@
 ## Unreleased
 
 - `fleex-agents` removes routine advice and instructions for verified retired tools when
-  shortening `AGENTS.md`. It keeps project requirements and flags uncertain rules.
+  shortening `AGENTS.md`. It skips rules already enforced by tools unless they affect an
+  earlier decision.
 
 - Ask Codex to save, show, or clear session context without naming the skill.
 

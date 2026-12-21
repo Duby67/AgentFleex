@@ -1,40 +1,29 @@
 # AgentFleex
 
-Agent plugin whose skills keep AGENTS.md, repository skills, and docs
-minimal. The repository root is the plugin root, and skills live in `skills/`.
-
 ## Rules
 
-Hard rules; stop and report instead of working around them.
+Stop and report violations.
 
-- No silent fallback: fail with an actionable error.
-- Secrets come from the environment; never commit or log them.
-- Start another agent only with the user's permission.
-- When docs, config, code, and tests disagree, report the contradiction instead of choosing.
+- No silent fallbacks. Fail with an actionable error.
+- Read secrets from the environment. Never commit or log them.
+- Start additional agents only with user permission.
+- Stop on contradictions between documentation, configuration, code, and tests.
 
-## Work
+## Development
 
-- Follow the project's [branch workflow](docs/CONTRIBUTING.md#branches).
-- Commit your verified changes before reporting completion. Keep unrelated changes out of the commit.
-- Keep agent rules in `AGENTS.md`.
-- Limit `fleex-context` to save, load, and clear. The startup hook only announces an available
-  handoff. Do not add actions or aliases unless the user explicitly requests them.
-- Keep skills in `skills/` and link Codex discovery with a relative symlink. Ignore local
-  agent directories except for `.agents/plugins/marketplace.json`.
-- Add files to existing or tool-specific directories. Use the root only when a tool requires it.
-- Run Python commands, including tests, with `uv run --locked`. See
-  [Setup](docs/CONTRIBUTING.md#setup) for environment and dependency commands.
-- Run targeted checks or a quick functional check for routine changes. Run the full
-  [checks](docs/CONTRIBUTING.md#checks) on request, before a PR, or after substantial feature
-  changes. Report results for the state actually checked.
-- Record only user-visible changes under `## Unreleased` in [the changelog](docs/CHANGELOG.md).
-- Read [the release instructions](docs/RELEASING.md) when preparing a release or a version bump.
+- Follow the [branch workflow](docs/CONTRIBUTING.md#branches).
+- Commit verified changes before reporting completion.
+- Run Python with `uv run --locked`.
+- Use targeted checks for routine changes. Run all [checks](docs/CONTRIBUTING.md#checks)
+  before a PR, after substantial feature changes, or on request.
+- Write documentation in English.
+- Record only user-visible changes under `## Unreleased` in
+  [CHANGELOG.md](docs/CHANGELOG.md).
+- Follow [RELEASING.md](docs/RELEASING.md) for releases and version bumps.
 
-## Language
+## Architecture
 
-Documentation in English.
-
-## Report
-
-Briefly report completed work, outcomes of checks actually run, and concrete risks.
-Omit actions you did not take.
+- Reserve the repository root for tool-required files.
+- Keep skills in `skills/` with a relative symlink for Codex discovery.
+- Limit `fleex-context` to save, load, and clear. The startup hook only announces
+  saved context. Add no actions or aliases without an explicit user request.
