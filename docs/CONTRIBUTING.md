@@ -7,7 +7,8 @@ described in [SECURITY.md](SECURITY.md), never in a public issue.
 
 ## Setup
 
-AgentFleex supports Codex on Windows and Linux. The repository root is the plugin root. Skills
+Develop AgentFleex on Linux. The plugin supports Codex on Windows and Linux.
+The repository root is the plugin root. Skills
 live in `skills/`, tests in `tests/`, and manifests in `.codex-plugin/plugin.json` (plugin) and
 `.agents/plugins/marketplace.json` (marketplace).
 
@@ -33,7 +34,7 @@ invocation.
   Windows with Python 3.9 and the latest Python. The latest Linux entry uses Universal Ctags.
 - Skill validation: `uv run --locked python skills/fleex-skills/scripts/check.py`.
 - Pre-commit: `uv run --locked pre-commit run --all-files`, the hooks in
-  [.pre-commit-config.yaml](../.pre-commit-config.yaml): Ruff, mypy, ShellCheck, markdownlint,
+  [.pre-commit-config.yaml](../.pre-commit-config.yaml): Ruff, mypy, markdownlint,
   yamllint, file hygiene, and the version check.
 
 ## Branches

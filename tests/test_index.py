@@ -142,6 +142,8 @@ class IndexTest(unittest.TestCase):
 
     def test_outline_across_languages(self) -> None:
         expected = {
+            "strings.py": ["2-16 class Real", "  4-10 method first", "  12-16 method second"],
+            "deploy.sh": ["1-6 function deploy", "  2-4 heredoc EOF", "8-8 function other"],
             "store.ts": [
                 "1-3 interface User",
                 "4-6 function load",
@@ -155,18 +157,6 @@ class IndexTest(unittest.TestCase):
             for name, rows in expected.items():
                 with self.subTest(backend=backend, file=name):
                     self.assertEqual(self.outline(name, backend), rows)
-
-    def test_python_strings_comments_and_lambdas(self) -> None:
-        rows = ["2-16 class Real", "  4-10 method first", "  12-16 method second"]
-        for backend in self.backends():
-            with self.subTest(backend=backend):
-                self.assertEqual(self.outline("strings.py", backend), rows)
-
-    def test_heredoc_hides_its_body(self) -> None:
-        rows = ["1-6 function deploy", "  2-4 heredoc EOF", "8-8 function other"]
-        for backend in self.backends():
-            with self.subTest(backend=backend):
-                self.assertEqual(self.outline("deploy.sh", backend), rows)
 
     def test_markdown_skips_fenced_headings(self) -> None:
         self.assertEqual(
