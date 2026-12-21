@@ -122,7 +122,7 @@ class ValidatorTest(unittest.TestCase):
         (root / ".agents").mkdir()
         link = root / ".agents/skills"
         try:
-            link.symlink_to("../skills", target_is_directory=True)
+            link.symlink_to(Path("..") / "skills", target_is_directory=True)
         except OSError as error:
             self.skipTest(f"cannot create directory symlink: {error}")
         self.assertEqual(self.run_check(root), (0, "check: ok", []))
