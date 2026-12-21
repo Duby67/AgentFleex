@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Adopt MIT + NO CLAUDE 1.0 for AgentFleex and propose it by default for new repositories
+  without an existing license choice. Existing repositories and releases keep their terms.
+
 ## [0.6.1](https://github.com/Duby67/AgentFleex/releases/tag/0.6.1)
 
 - Fix invalid `fleex-agents` metadata and shorten skill descriptions to reduce selection context.

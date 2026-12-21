@@ -40,7 +40,9 @@ Respect deliberate project conventions and identify settings you could not verif
 
 - Assess existing files against the project's needs. Report missing files only when they support
   a requested workflow or a tool the project already uses.
-- Keep the project's license choice. A private project may have no license file.
+- Keep the project's license choice, including an intentional lack of a license. If licensing is
+  in scope and a new project has no choice yet, [propose the default](references/bootstrap.md#license).
+  Do not add or replace a license without the owner's approval.
 - Consider `SECURITY.md` only for public repositories when the request covers public maintenance
   or vulnerability reporting. Consider `CONTRIBUTING.md` only for projects with multiple
   contributors when the request covers collaboration. These requests need not name the files.

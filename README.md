@@ -132,7 +132,7 @@ a private plugin data directory supplied by the client.
 - [Agent and Read hook benchmarks](benchmarks/README.md)
 - [Release process](docs/RELEASING.md)
 - [Security reporting](docs/SECURITY.md)
-- [MIT license](LICENSE)
+- [MIT + NO CLAUDE 1.0](LICENSE)
 
 ## References
 

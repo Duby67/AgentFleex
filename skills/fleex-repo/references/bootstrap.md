@@ -23,3 +23,12 @@ gaps. Audit even an empty directory or a Git repository without a first commit.
    unresolved template values, and any GitHub settings to confirm. Apply the agreed plan
    through the [repository apply and check steps](../SKILL.md#apply). Recheck the relevant
    entry points, including existing commands or settings that the new files depend on.
+
+## License
+
+When a new project needs a license and the owner has not chosen one, propose
+[MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE)
+as the default. It restricts use by excluded parties; it is not standard MIT. Use it only after
+the owner agrees. Copy the pinned text with the verified copyright notice and use
+`LicenseRef-MITNC-1.0` where custom license identifiers are accepted. Keep existing licenses
+and third-party notices unchanged.

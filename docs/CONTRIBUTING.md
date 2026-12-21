@@ -64,4 +64,4 @@ See [Releasing AgentFleex](RELEASING.md).
 
 ## License
 
-Contributions are licensed under the [MIT License](../LICENSE) of the project.
+Contributions are licensed under the [MIT + NO CLAUDE 1.0](../LICENSE) of the project.
