@@ -82,7 +82,7 @@ a different HEAD or dirty worktree requires a targeted review before continuing.
 | --- | --- |
 | `AGENTS.md` | The single rules file and the only entry point; Codex reads it natively |
 | `skills/` | Project skills, when they exist; link `.agents/skills` to it with a relative symlink |
-| Repository root | Keep tool-required files at the root. Choose a license if the project needs one. |
+| Repository root | Keep tool-required files at the root. When asked to license a new project, `fleex-repo` defaults to [MITNC-1.0](LICENSE) unless the owner chooses otherwise. |
 | `docs/` | Human documentation, with security and contributing guides as needed. |
 | `.github/` | GitHub workflows and concise issue and PR templates tailored to the project. |
 
@@ -110,7 +110,7 @@ and changelogs, tags the version, and publishes a GitHub release with notes from
 - [Codex benchmarks](benchmarks/README.md)
 - [Release process](docs/RELEASING.md)
 - [Security reporting](docs/SECURITY.md)
-- [MIT license](LICENSE)
+- [MIT + NO CLAUDE 1.0](LICENSE)
 
 ## References
 

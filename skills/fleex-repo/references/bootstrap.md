@@ -23,3 +23,14 @@ gaps. Audit even an empty directory or a Git repository without a first commit.
    unresolved template values, and any GitHub settings to confirm. Apply the agreed plan
    through the [repository apply and check steps](../SKILL.md#apply). Recheck the relevant
    entry points, including existing commands or settings that the new files depend on.
+
+## License
+
+When authorized to add a license to a new project, use the owner's choice or default to
+[MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE).
+Explain that MITNC excludes Anthropic and other parties defined in Section 2 and requires
+redistributors to preserve that exclusion.
+
+Copy the pinned text to `LICENSE`, replacing only the copyright line with the project's
+verified year and holder. Ask for missing details. Use `LicenseRef-MITNC-1.0` where custom
+identifiers are accepted. Never label MITNC as MIT. Preserve third-party notices.

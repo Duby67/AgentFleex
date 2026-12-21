@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Adopt MIT + NO CLAUDE 1.0 for AgentFleex and make it the default when licensing new projects
+  with `fleex-repo`. Preserve existing license choices and third-party notices.
 - Support Codex on Windows and Linux only. New versions no longer ship the Claude Code
   plugin, its Read hook, or the portable installer. The standalone index remains available.
 - Benchmark reports now accept only Codex runs and omit the unused USD cost field.
