@@ -18,7 +18,9 @@ check whether the issue also occurs in the latest release.
 AgentFleex starts other programs from inside your agent session:
 
 - the index script calls `git` and, when installed, Universal Ctags;
-- the session handoff skill stores its brief in the worktree's local Git metadata;
+- the session handoff skill stores its brief and preview in the worktree's local Git metadata.
+  The startup hook runs Python and Git to display a reminder. Keep sensitive data out of
+  titles, which can appear in the Codex UI and event stream.
 - skill scripts call `git` and print check commands without running them; the agent runs the
   repository's linters and type checkers only when a task or the user asks for them.
 

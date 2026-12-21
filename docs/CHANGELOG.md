@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- `fleex-repo` reviews root and nested `AGENTS.md` files with `fleex-agents`. Reviews stay
+  read-only. Requested cleanup applies verified changes within scope without per-file approval.
+
+- `fleex-agents` removes routine advice and instructions for verified retired tools when
+  shortening `AGENTS.md`. It skips rules already enforced by tools unless they affect an
+  earlier decision.
+
+- Ask Codex to save, show, or clear session context without naming the skill.
+
+- Show a saved handoff's title at the start of a new Codex session with the trusted
+  AgentFleex hook. Loading the brief remains explicit.
+
 - Adopt MIT + NO CLAUDE 1.0 for AgentFleex and make it the default when licensing new projects
   with `fleex-repo`. Preserve existing license choices and third-party notices.
 - Support Codex on Windows and Linux only. New versions no longer ship the Claude Code
