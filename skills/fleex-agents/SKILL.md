@@ -1,19 +1,18 @@
 ---
 name: fleex-agents
-description: Create, edit, or shorten AGENTS.md. Keep project-specific rules and verified commands that change what Codex does.
+description: Create, edit, or shorten AGENTS.md. Keep only rules that change Codex’s decisions in this project.
 ---
 
 # AGENTS.md
 
-Codex reads `AGENTS.md` directly. Work on that file only; leave other clients' files alone.
-Keep what applies across tasks and cannot be inferred: project constraints, required commands,
-and meaningful exceptions. Do not list installed skills.
+What would Codex do differently without this line? Keep project constraints, required commands,
+and meaningful exceptions with their exact triggers. Drop “Run tests carefully” but keep
+“Use `uv run --locked` even for a single test.”
 
-When shortening, remove duplicate wording, generic advice, and facts visible in the tree or
-manifests. Preserve the owner's rules, including their conditions and exceptions. Flag rules
-that appear obsolete or contradictory instead of silently changing them.
+When asked to shorten, edit only `AGENTS.md` directly. Delete duplicates, generic advice,
+reminders of built-in behavior, skill lists, one-off requests, and obvious repository facts.
+Replace repeated procedures with a trigger and a verified link to the current source.
 
-A request to read a file once is not a standing rule. Keep task-specific procedures with their
-owner and link to the narrowest verified section, stating when it applies. For example, link to
-release instructions for a version bump rather than loading them at startup. Keep a required
-command such as `uv run --locked` inline if it applies across tasks.
+Remove obsolete rules when a completed migration or active replacement confirms retirement.
+Check relevant consumers, including CI and deployment. Keep uncertain rules and report why.
+Flag contradictions.
