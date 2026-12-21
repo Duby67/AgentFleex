@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent.parent / "skills/fleex-repo/scripts/release.py"
-MANIFESTS = ["--manifest", ".extra-plugin/plugin.json", "--manifest", ".codex-plugin/plugin.json"]
+MANIFEST = ".codex-plugin/plugin.json"
 LINK = "https://github.com/o/r/releases/tag"
 
 
@@ -21,10 +21,22 @@ class ReleaseTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         subprocess.run(["git", "init", "-q"], cwd=self.root, check=True)
-        for args in (["user.name", "t"], ["user.email", "t@t"], ["commit.gpgsign", "false"]):
-            subprocess.run(["git", "config", *args], cwd=self.root, check=True)
         subprocess.run(
-            ["git", "commit", "-q", "--allow-empty", "-m", "x"], cwd=self.root, check=True
+            [
+                "git",
+                "-c",
+                "user.name=t",
+                "-c",
+                "user.email=t@t",
+                "commit",
+                "--no-gpg-sign",
+                "-q",
+                "--allow-empty",
+                "-m",
+                "x",
+            ],
+            cwd=self.root,
+            check=True,
         )
         subprocess.run(["git", "tag", "1.0.0"], cwd=self.root, check=True)
         self.write("1.1.0", "", "- New.\n")
@@ -33,11 +45,9 @@ class ReleaseTest(unittest.TestCase):
         (self.root / "pyproject.toml").write_text(
             f'[project]\nversion = "{version}"\n', encoding="utf-8"
         )
-        for manifest in (".extra-plugin", ".codex-plugin"):
-            (self.root / manifest).mkdir(exist_ok=True)
-            (self.root / manifest / "plugin.json").write_text(
-                json.dumps({"version": version}), encoding="utf-8"
-            )
+        path = self.root / MANIFEST
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(json.dumps({"version": version}), encoding="utf-8")
         head = "## Unreleased\n\n" + unreleased + "\n"
         body = f"## [{version}]({LINK}/{version})\n\n{{}}\n## [1.0.0]({LINK}/1.0.0)\n\n- Old.\n"
         (self.root / "docs").mkdir(exist_ok=True)
@@ -45,9 +55,12 @@ class ReleaseTest(unittest.TestCase):
             "# Changelog\n\n" + head + body.format(notes), encoding="utf-8"
         )
 
-    def run_script(self, *args: str) -> subprocess.CompletedProcess[str]:
+    def run_script(
+        self, *args: str, manifests: tuple[str, ...] = (MANIFEST,)
+    ) -> subprocess.CompletedProcess[str]:
+        flags = [arg for path in manifests for arg in ("--manifest", path)]
         return subprocess.run(
-            [sys.executable, str(SCRIPT), *MANIFESTS, *args],
+            [sys.executable, str(SCRIPT), *flags, *args],
             cwd=self.root,
             capture_output=True,
             text=True,
@@ -58,30 +71,6 @@ class ReleaseTest(unittest.TestCase):
     def test_new_version_is_releasable(self) -> None:
         run = self.run_script("check", "--release")
         self.assertEqual((run.returncode, run.stdout), (0, "1.1.0\n"), run.stderr)
-
-    def test_release_checks_one_codex_manifest(self) -> None:
-        (self.root / ".extra-plugin/plugin.json").unlink()
-        run = subprocess.run(
-            [
-                sys.executable,
-                str(SCRIPT),
-                "--manifest",
-                ".codex-plugin/plugin.json",
-                "check",
-                "--release",
-            ],
-            cwd=self.root,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            check=False,
-        )
-        self.assertEqual((run.returncode, run.stdout), (0, "1.1.0\n"), run.stderr)
-
-    def test_notes_print_version_section(self) -> None:
-        run = self.run_script("notes")
-        self.assertEqual(run.returncode, 0, run.stderr)
-        self.assertEqual(run.stdout, "- New.\n")
 
     def test_notes_use_utf8_with_cp1252_stdout(self) -> None:
         self.write("1.1.0", "", "- Café.\n")
@@ -113,29 +102,22 @@ class ReleaseTest(unittest.TestCase):
         run = self.run_script("check", "--release")
         self.assertIn("not above the latest tag 1.10.0", run.stderr)
 
-    def test_differing_manifests_fail(self) -> None:
-        (self.root / ".codex-plugin/plugin.json").write_text(
-            json.dumps({"version": "1.2.0"}), encoding="utf-8"
-        )
-        run = self.run_script("check")
+    def test_sync_repairs_version_mismatches_and_preserves_fields(self) -> None:
+        manifests = (MANIFEST, "extra.json")
+        for name in manifests:
+            (self.root / name).write_text('{"version":"1.0.0","name":"test"}', encoding="utf-8")
+        run = self.run_script("check", manifests=manifests)
+        self.assertEqual(run.returncode, 1)
         self.assertIn("version differs from pyproject.toml", run.stderr)
-
-    def test_sync_updates_multiple_manifests_and_preserves_other_fields(self) -> None:
-        self.write("1.2.0", "", "- New.\n")
-        for manifest in (".extra-plugin", ".codex-plugin"):
-            (self.root / manifest / "plugin.json").write_text(
-                json.dumps({"version": "1.1.0", "name": "test"}), encoding="utf-8"
-            )
-        self.assertNotEqual(self.run_script("check").returncode, 0)
-        run = self.run_script("sync")
+        run = self.run_script("sync", manifests=manifests)
         self.assertEqual(run.returncode, 0, run.stderr)
-        for manifest in (".extra-plugin", ".codex-plugin"):
-            found = json.loads((self.root / manifest / "plugin.json").read_text(encoding="utf-8"))
-            self.assertEqual(found, {"version": "1.2.0", "name": "test"})
-        self.assertEqual(self.run_script("check").returncode, 0)
+        for name in manifests:
+            found = json.loads((self.root / name).read_text(encoding="utf-8"))
+            self.assertEqual(found, {"version": "1.1.0", "name": "test"})
+        self.assertEqual(self.run_script("check", "--release", manifests=manifests).returncode, 0)
 
     def test_invalid_project_version_does_not_change_manifests(self) -> None:
-        path = self.root / ".extra-plugin/plugin.json"
+        path = self.root / MANIFEST
         before = path.read_bytes()
         (self.root / "pyproject.toml").write_text(
             '[project]\nversion = "invalid"\n', encoding="utf-8"
@@ -160,14 +142,7 @@ class ReleaseTest(unittest.TestCase):
 
     def test_root_changelog_without_manifests(self) -> None:
         (self.root / "docs/CHANGELOG.md").rename(self.root / "CHANGELOG.md")
-        run = subprocess.run(
-            [sys.executable, str(SCRIPT), "check", "--release"],
-            cwd=self.root,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            check=False,
-        )
+        run = self.run_script("check", "--release", manifests=())
         self.assertEqual((run.returncode, run.stdout), (0, "1.1.0\n"), run.stderr)
 
     def test_empty_notes_block_release(self) -> None:

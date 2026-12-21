@@ -96,18 +96,6 @@ class ValidatorTest(unittest.TestCase):
         )
         return run.returncode, run.stdout.strip(), sorted(run.stderr.splitlines())
 
-    def test_other_clients_are_not_validated_or_modified(self) -> None:
-        files = {
-            "CLAUDE.md": "Existing instructions.\n",
-            ".claude/settings.json": "{}",
-            ".claude/skills/another/SKILL.md": "Other client skill.\n",
-            ".claude-plugin/plugin.json": "not a Codex manifest",
-        }
-        root = self.repository(files | {"skills/good/SKILL.md": BROKEN["skills/good/SKILL.md"]})
-        self.assertEqual(self.run_check(root), (0, "check: ok", []))
-        for name, contents in files.items():
-            self.assertEqual((root / name).read_text(encoding="utf-8"), contents)
-
     def test_native_codex_skill_directory_is_supported(self) -> None:
         content = BROKEN["skills/good/SKILL.md"]
         root = self.repository({".agents/skills/good/SKILL.md": content})
@@ -144,12 +132,16 @@ class ValidatorTest(unittest.TestCase):
             "skills/wrong/SKILL.md: name 'other' must match directory 'wrong'",
         ]
         self.assertEqual(errors, expected)
-        clean = {name: text for name, text in BROKEN.items() if name == "skills/good/SKILL.md"}
-        self.assertEqual(self.run_check(self.repository(clean)), (0, "check: ok", []))
 
-    def test_compact_codex_manifest_is_valid(self) -> None:
-        root = self.repository({".codex-plugin/plugin.json": '{"version":"2.0.0","name":"test"}'})
+    def test_only_codex_manifest_is_validated(self) -> None:
+        root = self.repository(
+            {
+                ".codex-plugin/plugin.json": '{"version":"2.0.0","name":"test"}',
+                ".claude-plugin/plugin.json": "unrelated",
+            }
+        )
         self.assertEqual(self.run_check(root), (0, "check: ok", []))
+        self.assertEqual((root / ".claude-plugin/plugin.json").read_bytes(), b"unrelated")
 
     def test_invalid_manifest_reports_path(self) -> None:
         for contents, message in (

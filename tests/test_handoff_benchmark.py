@@ -126,14 +126,14 @@ class HandoffBenchmarkTest(unittest.TestCase):
 
     def test_paired_runs_use_fresh_sessions_and_grade_the_active_implementation(self) -> None:
         for case in ("handoff", "handoff-stale"):
-            for variant in ("baseline", "skills"):
-                with self.subTest(case=case, variant=variant):
-                    result = self.attempt(case, variant)
-                    self.assertTrue(result["passed"])
-                    self.assertEqual(result["handoff_load_observed"], variant == "skills")
+            with self.subTest(case=case):
+                rows = [self.attempt(case, variant) for variant in ("baseline", "skills")]
+                for row in rows:
+                    self.assertTrue(row["passed"], row)
+                    self.assertEqual(row["handoff_load_observed"], row["variant"] == "skills")
+                self.assert_handoff_report(case, rows)
 
-    def test_codex_report_compares_both_handoff_variants(self) -> None:
-        rows = [self.attempt("handoff", variant) for variant in ("baseline", "skills")]
+    def assert_handoff_report(self, case: str, rows: list[dict[str, object]]) -> None:
         summary = {row["variant"]: runner.summarize([row]) for row in rows}
         report = runner.agent_report(
             {
@@ -141,7 +141,7 @@ class HandoffBenchmarkTest(unittest.TestCase):
                 "model": "fixture-model",
                 "attempts": rows,
                 "summary": summary,
-                "by_case": {"handoff": summary},
+                "by_case": {case: summary},
             }
         )
         self.assertIn("| Metric | Baseline | With handoff | Change |", report)
