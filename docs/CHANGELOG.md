@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.7.0](https://github.com/Duby67/AgentFleex/releases/tag/0.7.0)
+
 - `fleex-repo` reviews root and nested `AGENTS.md` files with `fleex-agents`. Reviews stay
   read-only. Requested cleanup applies verified changes within scope without per-file approval.
 

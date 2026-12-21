@@ -1,29 +1,27 @@
 # AgentFleex
 
+This checkout is the Codex plugin root.
+
 ## Rules
 
-Stop and report violations.
-
-- No silent fallbacks. Fail with an actionable error.
+- Fail with an actionable error; no silent fallbacks.
 - Read secrets from the environment. Never commit or log them.
-- Start additional agents only with user permission.
-- Stop on contradictions between documentation, configuration, code, and tests.
+- Start another agent only with user permission.
+- Stop and report contradictions between docs, configuration, code, and tests.
 
 ## Development
 
-- Follow the [branch workflow](docs/CONTRIBUTING.md#branches).
-- Commit verified changes before reporting completion.
-- Run Python with `uv run --locked`.
-- Use targeted checks for routine changes. Run all [checks](docs/CONTRIBUTING.md#checks)
-  before a PR, after substantial feature changes, or on request.
-- Write documentation in English.
-- Record only user-visible changes under `## Unreleased` in
-  [CHANGELOG.md](docs/CHANGELOG.md).
-- Follow [RELEASING.md](docs/RELEASING.md) for releases and version bumps.
+- Follow the [branch workflow](docs/CONTRIBUTING.md#branches). Commit verified changes before
+  reporting.
+- Run Python with `uv run --locked`. Run all [checks](docs/CONTRIBUTING.md#checks) before a PR,
+  after substantial feature changes, or on request. Otherwise use targeted checks.
+- Write docs in English. Record only user-visible changes under
+  [Unreleased](docs/CHANGELOG.md#unreleased). Follow the [release process](docs/RELEASING.md)
+  for releases or version bumps.
 
 ## Architecture
 
-- Reserve the repository root for tool-required files.
-- Keep skills in `skills/` with a relative symlink for Codex discovery.
-- Limit `fleex-context` to save, load, and clear. The startup hook only announces
-  saved context. Add no actions or aliases without an explicit user request.
+- Reserve the root for tool-required files. Keep skills in `skills/` with relative links for
+  Codex discovery.
+- `fleex-context` supports save, load, and clear. Add actions or aliases only on explicit request.
+  The startup hook only announces saved context.
