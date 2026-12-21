@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Ask Codex to save, show, or clear session context without naming the skill.
+
 - Show a saved handoff's title at the start of a new Codex session with the trusted
   AgentFleex hook. Loading the brief remains explicit.
 

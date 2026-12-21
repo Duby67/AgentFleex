@@ -25,8 +25,8 @@ codex plugin add agentfleex@agentfleex
 ```
 
 Use a separate Codex profile if the remote marketplace is already installed. In a fresh
-session, check that the skills are listed and that `fleex-context` and `fleex-repo` require explicit
-invocation.
+session, check that the skills are listed. Ask “Show the saved context” to check that Codex
+selects `fleex-context` without naming it. Only `fleex-repo` requires explicit invocation.
 
 ## Checks
 

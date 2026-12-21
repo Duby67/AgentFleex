@@ -1,6 +1,4 @@
 interface:
   display_name: "Session context"
-  short_description: "Save or load a compact local handoff"
+  short_description: "Save, load, or clear a local handoff"
   default_prompt: "Use $fleex-context to save or load a local handoff for this task."
-policy:
-  allow_implicit_invocation: false

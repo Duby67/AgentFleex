@@ -17,6 +17,8 @@ Hard rules; stop and report instead of working around them.
 - Follow the project's [branch workflow](docs/CONTRIBUTING.md#branches).
 - Commit your verified changes before reporting completion. Keep unrelated changes out of the commit.
 - Keep agent rules in `AGENTS.md`.
+- Limit `fleex-context` to save, load, and clear. The startup hook only announces an available
+  handoff. Do not add actions or aliases unless the user explicitly requests them.
 - Keep skills in `skills/` and link Codex discovery with a relative symlink. Ignore local
   agent directories except for `.agents/plugins/marketplace.json`.
 - Add files to existing or tool-specific directories. Use the root only when a tool requires it.
@@ -30,7 +32,7 @@ Hard rules; stop and report instead of working around them.
 
 ## Language
 
-Write documentation in English.
+Documentation in English.
 
 ## Report
 

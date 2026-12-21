@@ -45,7 +45,7 @@ Invoke the repository setup skill with `$fleex-repo`.
 | [fleex-docs](./skills/fleex-docs/SKILL.md) | Human-facing documentation | automatic |
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
 | [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
-| [fleex-context](./skills/fleex-context/SKILL.md) | Compact local handoff between sessions in one Git worktree | explicit |
+| [fleex-context](./skills/fleex-context/SKILL.md) | Compact local handoff between sessions in one Git worktree | automatic, on request |
 | [fleex-repo](./skills/fleex-repo/SKILL.md) | Local modernization and cleanup reviews, GitHub setup, and release workflows | explicit |
 
 Use the project's configured checks at the pre-commit and CI checkpoints.
@@ -63,19 +63,23 @@ tooling before proposing changes. The first pass is read-only.
 
 ## Session handoff
 
-Use a handoff when the next session will lack the original conversation. Run the commands
-from the same Git worktree. The skill needs Git, a committed HEAD, and Python 3.9 or later.
+The skill supports exactly three actions. Ask Codex in your own words or use a command.
+Use the same Git worktree across sessions. You need Git, a committed HEAD, and Python 3.9+.
 
-| Action | Command |
+| Example request | Explicit command |
 | --- | --- |
-| Save a handoff | `$fleex-context save` |
-| Load it in the next session | `$fleex-context load` |
-| Remove it | `$fleex-context clear` |
+| Save the current context for later. | `$fleex-context save` |
+| Show me the saved context. | `$fleex-context load` |
+| Clear the saved context. | `$fleex-context clear` |
 
 Codex writes a short title with the brief during the usual save. In the Codex CLI, open
 `/hooks` after installation and review the AgentFleex startup hook. Once trusted, it shows
 the title and `$fleex-context load` automatically on new sessions. It needs `python3` on
 Linux or `python` on Windows. Older notes without a preview get a generic reminder.
+
+Git keeps each worktree's handoff and preview in its own metadata directory, outside tracked
+files. They stay local when you commit or push. Sandboxes may require permission to save or
+clear them.
 
 The hook reads only local preview metadata in the current Git worktree. It never loads the
 brief or sends it to the model. Resume and compaction do not trigger it. A different branch

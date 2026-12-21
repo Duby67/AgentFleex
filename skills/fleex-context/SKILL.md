@@ -1,13 +1,16 @@
 ---
 name: fleex-context
-description: Save, load, or clear a local session handoff. Explicit invocation only.
+description: Use when the user asks to save the current context for later, check or restore saved context, or remove a saved handoff.
 ---
 
 # Session context
 
-Use only when asked to save, load, or clear a handoff. If the original conversation is
-available and the user wants its history, prefer the client's native resume. Do not read
-or rewrite the handoff during ordinary work, at compaction, or at session end.
+The only actions are `$fleex-context save`, `$fleex-context load`, and `$fleex-context clear`.
+Match the user's intent in their language. “Save the current context” means save.
+“What is in the saved context?” means load and summarize the handoff.
+If the user asks about the current conversation or context window, leave the handoff alone.
+For conversation history, prefer native resume. Never load or change a handoff just because
+a startup reminder appeared, the context was compacted, or the session is ending.
 
 Run the bundled `scripts/context.py` from the target worktree with Python 3.9 or later.
 Resolve the script relative to this skill. Use the project's configured Python invocation

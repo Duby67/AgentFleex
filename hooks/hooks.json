@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -I -B -S \"$PLUGIN_ROOT/skills/fleex-context/scripts/context.py\" startup",
-            "commandWindows": "python -I -B -S -c \"import os,runpy; runpy.run_path(os.environ['PLUGIN_ROOT']+'/skills/fleex-context/scripts/context.py',run_name='__main__')\" startup",
+            "command": "python3 -I -B -S \"$PLUGIN_ROOT/skills/fleex-context/scripts/session_start.py\"",
+            "commandWindows": "python -I -B -S -c \"import os,runpy; runpy.run_path(os.environ['PLUGIN_ROOT']+'/skills/fleex-context/scripts/session_start.py',run_name='__main__')\"",
             "timeout": 5
           }
         ]

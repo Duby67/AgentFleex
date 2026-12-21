@@ -15,6 +15,11 @@ SCRIPT = Path(__file__).resolve().parents[1] / "skills/fleex-context/scripts/con
 
 
 class ContextTest(unittest.TestCase):
+    def test_only_three_actions_are_exposed(self) -> None:
+        result = self.run_context(str(SCRIPT.parent), "--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("{save,load,clear}", result.stdout)
+
     def reminder(self, directory: str, **fields: str) -> str:
         event = {"hook_event_name": "SessionStart", "source": "startup", "cwd": directory}
         plugin = SCRIPT.parents[3]
