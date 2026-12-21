@@ -1,7 +1,6 @@
 ---
 name: fleex-context
 description: Save, load, or clear a local session handoff. Explicit invocation only.
-disable-model-invocation: true
 ---
 
 # Session context

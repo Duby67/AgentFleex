@@ -16,8 +16,8 @@ Hard rules; stop and report instead of working around them.
 
 - Follow the project's [branch workflow](docs/CONTRIBUTING.md#branches).
 - Commit your verified changes before reporting completion. Keep unrelated changes out of the commit.
-- Keep agent rules in `AGENTS.md` and reference it from other agent instruction files.
-- Keep skills in `skills/` and link agent-specific skill paths with relative symlinks. Ignore local
+- Keep agent rules in `AGENTS.md`.
+- Keep skills in `skills/` and link Codex discovery with a relative symlink. Ignore local
   agent directories except for `.agents/plugins/marketplace.json`.
 - Add files to existing or tool-specific directories. Use the root only when a tool requires it.
 - Run Python commands, including tests, with `uv run --locked`. See

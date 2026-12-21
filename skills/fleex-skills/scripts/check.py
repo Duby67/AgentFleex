@@ -10,8 +10,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-from install_portable import CLIENT_DIRS, PORTABLE_MARKER
-
 PLUGIN_SKILLS = Path(__file__).resolve().parents[2]
 NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 REFERENCE = re.compile(r"\$[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
@@ -74,100 +72,35 @@ class Validator:
             self.error(path, f"cannot read UTF-8 text ({error})")
             return ""
 
-    def instructions(self) -> None:
-        root_import = self.root / "CLAUDE.md"
-        claude = self.root / ".claude"
-        expected = "@../AGENTS.md"
-        if root_import.exists():
-            self.error(root_import, f"move to .claude/CLAUDE.md containing exactly '{expected}'")
-        if claude.is_dir():
-            entry = claude / "CLAUDE.md"
-            if not entry.is_file() or self.read(entry).rstrip("\n") != expected:
-                self.error(entry, f"must contain exactly '{expected}'")
-            agents = self.root / "AGENTS.md"
-            if not agents.is_file():
-                self.error(agents, "missing; .claude/CLAUDE.md imports it")
+    def manifest(self) -> None:
+        path = self.root / ".codex-plugin/plugin.json"
+        if not path.exists():
+            return
+        try:
+            data = json.loads(path.read_text(encoding="utf-8-sig"))
+        except (OSError, UnicodeError, ValueError) as error:
+            self.error(path, f"cannot read JSON manifest ({error})")
+            return
+        version = data.get("version") if isinstance(data, dict) else None
+        if not isinstance(version, str) or not version.strip():
+            self.error(path, 'manifest must be a JSON object with a nonempty string "version"')
 
-    def manifest_versions(self) -> None:
-        versions = {}
-        for client in (".claude-plugin", ".codex-plugin"):
-            path = self.root / client / "plugin.json"
-            if not path.exists():
-                continue
-            try:
-                data = json.loads(path.read_text(encoding="utf-8-sig"))
-            except (OSError, UnicodeError, ValueError) as error:
-                self.error(path, f"cannot read JSON manifest ({error})")
-                continue
-            version = data.get("version") if isinstance(data, dict) else None
-            if not isinstance(version, str) or not version.strip():
-                self.error(path, 'manifest must be a JSON object with a nonempty string "version"')
-                continue
-            versions[path] = version
-        if len(versions) == 2 and len(set(versions.values())) != 1:
-            self.error(
-                self.root / ".codex-plugin/plugin.json",
-                "version must match .claude-plugin/plugin.json",
-            )
-
-    def skill_sources(self) -> set[Path]:
-        expected = self.root / "skills"
-        source = None
-        portable = set()
-        clients = {directory: client for client, directory in CLIENT_DIRS.items()}
-        candidates = [expected, *sorted(self.root.glob(".*/skills"))]
-        for path in candidates:
-            if not path.exists() and not path.is_symlink():
-                continue
-            marker = path / PORTABLE_MARKER
-            client = clients.get(path.parent.name)
-            if client and not path.is_symlink() and (marker.exists() or marker.is_symlink()):
-                if (
-                    marker.is_symlink()
-                    or not marker.is_file()
-                    or self.read(marker).strip() != client
-                ):
-                    self.error(
-                        marker, f"expected a regular portable installation marker for {client}"
-                    )
-                else:
-                    portable.add(path)
-                    if client == "gemini":
-                        for skill in sorted(path.glob("*/SKILL.md")):
-                            if fields(self.read(skill)).get("disable-model-invocation") == "true":
-                                self.error(
-                                    skill, "Gemini portable catalogs exclude explicit-only skills"
-                                )
-                continue
-            if path != expected and (
-                not path.is_symlink() or Path(os.readlink(path)) != Path("../skills")
-            ):
-                self.error(path, "must be a relative symlink '../skills' to root skills/")
-            if not path.is_dir():
-                self.error(path, "broken symlink" if path.is_symlink() else "expected a directory")
-                continue
-            target = path.resolve()
-            if source is None:
-                source = target
-            elif target != source:
-                self.error(path, "duplicate skills directory; link it to root skills/")
-            if target != expected:
-                self.error(path, "move project skills to skills/ and link agent paths to it")
-        if source is None:
-            return portable
-        for agent in (".agents", ".claude", ".cursor"):
-            directory = self.root / agent
-            path = directory / "skills"
-            if (
-                directory.is_dir()
-                and not (path.exists() or path.is_symlink())
-                and git_paths(self.root, "--others", "--", agent)
-            ):
-                self.error(path, "agent is used; make it a relative symlink '../skills'")
-        sources = portable | ({expected} if expected.is_dir() else set())
-        if source.is_relative_to(self.root) and source != PLUGIN_SKILLS:
-            sources.add(source)
-        return sources
+    def skill_source(self) -> Path | None:
+        shared = self.root / "skills"
+        codex = self.root / ".agents/skills"
+        if codex.is_symlink():
+            if Path(os.readlink(codex)) != Path("../skills"):
+                self.error(codex, "must be a relative symlink '../skills' to root skills/")
+            elif not codex.is_dir():
+                self.error(codex, "broken symlink")
+        elif codex.exists():
+            if not codex.is_dir():
+                self.error(codex, "expected a directory or a relative symlink '../skills'")
+            elif shared.is_dir():
+                self.error(codex, "duplicate skills directory; link it to root skills/")
+            else:
+                return codex
+        return shared if shared.is_dir() else None
 
     def skill_package(self, directory: Path) -> bool:
         ident = directory.name
@@ -183,41 +116,21 @@ class Validator:
             self.error(path, f"name '{name}' must match directory '{ident}'")
         if len(name) > 64 or not NAME.fullmatch(name):
             self.error(path, "name must be 1-64 characters of a-z, 0-9, and single inner hyphens")
-        if "claude" in name or "anthropic" in name:
-            self.error(path, "name must not contain the reserved words 'claude' or 'anthropic'")
         description = data.get("description", "")
         if not description or description.startswith((">", "|")) or len(description) > 1024:
             self.error(path, "description must be one line of 1-1024 characters")
 
         metadata = directory / "agents/openai.yaml"
-        gated = data.get("disable-model-invocation") == "true"
-        if metadata.is_file():
-            content = self.read(metadata)
-            if f"${ident}" not in REFERENCE.findall(content):
-                self.error(metadata, f"default_prompt must mention ${ident}")
-            implicit = not re.search(
-                r"^\s*allow_implicit_invocation:\s*false\b", content, re.MULTILINE
-            )
-            if gated and implicit:
-                self.error(
-                    metadata, "user-gated skill needs policy.allow_implicit_invocation: false"
-                )
-            elif not gated and not implicit:
-                self.error(
-                    path, "implicit invocation is off in Codex; set disable-model-invocation: true"
-                )
-        elif gated:
-            policy = "policy.allow_implicit_invocation: false"
-            self.error(path, f"user-gated skill needs agents/openai.yaml with {policy}")
+        if metadata.is_file() and f"${ident}" not in REFERENCE.findall(self.read(metadata)):
+            self.error(metadata, f"default_prompt must mention ${ident}")
         return True
 
     def validate(self) -> list[str]:
-        self.instructions()
-        self.manifest_versions()
-        sources = self.skill_sources()
+        self.manifest()
+        source = self.skill_source()
         names = {path.parent.name for path in PLUGIN_SKILLS.glob("*/SKILL.md")}
         reference_files = {self.root / "AGENTS.md"}
-        for source in sorted(sources):
+        if source is not None:
             for directory in sorted(path for path in source.iterdir() if path.is_dir()):
                 if self.skill_package(directory):
                     names.add(directory.name)

@@ -178,7 +178,6 @@ def measure(traces: list[list[dict[str, Any]]], root: Path) -> dict[str, Any]:
         "tool_calls": tool_calls,
         "observed_repeated_reads": repeated,
         "observed_skills": sorted(skills),
-        "cost_usd": None,
     }
 
 

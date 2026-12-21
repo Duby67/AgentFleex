@@ -132,6 +132,21 @@ class HandoffBenchmarkTest(unittest.TestCase):
                     self.assertTrue(result["passed"])
                     self.assertEqual(result["handoff_load_observed"], variant == "skills")
 
+    def test_codex_report_compares_both_handoff_variants(self) -> None:
+        rows = [self.attempt("handoff", variant) for variant in ("baseline", "skills")]
+        summary = {row["variant"]: runner.summarize([row]) for row in rows}
+        report = runner.agent_report(
+            {
+                "client": "codex",
+                "model": "fixture-model",
+                "attempts": rows,
+                "summary": summary,
+                "by_case": {"handoff": summary},
+            }
+        )
+        self.assertIn("| Metric | Baseline | With handoff | Change |", report)
+        self.assertIn("| Tokens per success | 24 | 24 |", report)
+
     def test_verifier_rejects_no_fix_stale_target_and_extra_changes(self) -> None:
         for edit in ("none", "old", "extra"):
             with self.subTest(edit=edit):
