@@ -37,10 +37,6 @@ jobs:
           - os: windows-latest
             python: "3.x"
     steps:
-      # Git for Windows checks symlinks out as text files unless told otherwise.
-      - name: Enable symlinks
-        if: runner.os == 'Windows'
-        run: git config --global core.symlinks true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

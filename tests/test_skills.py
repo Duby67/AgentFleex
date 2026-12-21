@@ -54,7 +54,8 @@ class PluginTest(unittest.TestCase):
             {name for name, path in skills.items() if is_explicit(path)},
             {"fleex-context", "fleex-repo"},
         )
-        self.assertFalse((plugin_root / manifest.get("hooks", "hooks/hooks.json")).exists())
+        self.assertNotIn("hooks", manifest)
+        self.assertFalse((plugin_root / "hooks/hooks.json").exists())
 
 
 class BudgetTest(unittest.TestCase):
