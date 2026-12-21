@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parent.parent / "skills/fleex-repo/scripts/release.py"
-MANIFESTS = ["--manifest", ".claude-plugin/plugin.json", "--manifest", ".codex-plugin/plugin.json"]
+MANIFESTS = ["--manifest", ".extra-plugin/plugin.json", "--manifest", ".codex-plugin/plugin.json"]
 LINK = "https://github.com/o/r/releases/tag"
 
 
@@ -33,7 +33,7 @@ class ReleaseTest(unittest.TestCase):
         (self.root / "pyproject.toml").write_text(
             f'[project]\nversion = "{version}"\n', encoding="utf-8"
         )
-        for manifest in (".claude-plugin", ".codex-plugin"):
+        for manifest in (".extra-plugin", ".codex-plugin"):
             (self.root / manifest).mkdir(exist_ok=True)
             (self.root / manifest / "plugin.json").write_text(
                 json.dumps({"version": version}), encoding="utf-8"
@@ -57,6 +57,25 @@ class ReleaseTest(unittest.TestCase):
 
     def test_new_version_is_releasable(self) -> None:
         run = self.run_script("check", "--release")
+        self.assertEqual((run.returncode, run.stdout), (0, "1.1.0\n"), run.stderr)
+
+    def test_release_checks_one_codex_manifest(self) -> None:
+        (self.root / ".extra-plugin/plugin.json").unlink()
+        run = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "--manifest",
+                ".codex-plugin/plugin.json",
+                "check",
+                "--release",
+            ],
+            cwd=self.root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
         self.assertEqual((run.returncode, run.stdout), (0, "1.1.0\n"), run.stderr)
 
     def test_notes_print_version_section(self) -> None:
@@ -101,22 +120,22 @@ class ReleaseTest(unittest.TestCase):
         run = self.run_script("check")
         self.assertIn("version differs from pyproject.toml", run.stderr)
 
-    def test_sync_updates_both_manifests_and_preserves_other_fields(self) -> None:
+    def test_sync_updates_multiple_manifests_and_preserves_other_fields(self) -> None:
         self.write("1.2.0", "", "- New.\n")
-        for manifest in (".claude-plugin", ".codex-plugin"):
+        for manifest in (".extra-plugin", ".codex-plugin"):
             (self.root / manifest / "plugin.json").write_text(
                 json.dumps({"version": "1.1.0", "name": "test"}), encoding="utf-8"
             )
         self.assertNotEqual(self.run_script("check").returncode, 0)
         run = self.run_script("sync")
         self.assertEqual(run.returncode, 0, run.stderr)
-        for manifest in (".claude-plugin", ".codex-plugin"):
+        for manifest in (".extra-plugin", ".codex-plugin"):
             found = json.loads((self.root / manifest / "plugin.json").read_text(encoding="utf-8"))
             self.assertEqual(found, {"version": "1.2.0", "name": "test"})
         self.assertEqual(self.run_script("check").returncode, 0)
 
     def test_invalid_project_version_does_not_change_manifests(self) -> None:
-        path = self.root / ".claude-plugin/plugin.json"
+        path = self.root / ".extra-plugin/plugin.json"
         before = path.read_bytes()
         (self.root / "pyproject.toml").write_text(
             '[project]\nversion = "invalid"\n', encoding="utf-8"

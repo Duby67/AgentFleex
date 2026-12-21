@@ -6,9 +6,9 @@ judgment, not templates.
 ## README: cut what the reader already knows
 
 **Before:** The plugin is the repository's main product for Claude Code and Codex, with its
-skills in `skills/`, hooks in `hooks/`, and client distribution metadata.
+skills in `skills/`, tests in `tests/`, and client distribution metadata.
 
-**After:** Skills live in `skills/` and hooks live in `hooks/`.
+**After:** Skills live in `skills/` and tests in `tests/`.
 
 The README introduction already names the plugin and its clients. The section gives people
 a place to start. Mention distribution metadata when describing how to package the plugin.

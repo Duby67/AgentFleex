@@ -1,7 +1,6 @@
 ---
 name: fleex-repo
 description: Explicit repository setup, modernization and cleanup reviews, GitHub setup, and release maintenance.
-disable-model-invocation: true
 ---
 
 # Repository
@@ -49,7 +48,7 @@ Respect deliberate project conventions and identify settings you could not verif
 
 ## Owners
 
-- `AGENTS.md` and `.claude/CLAUDE.md`: $fleex-agents.
+- `AGENTS.md`: $fleex-agents.
 - Project skills and agent skills symlinks: $fleex-skills.
 - Human-facing text, including changelog entries: $fleex-docs.
 - Linters, formatters, pre-commit, uv, and `.editorconfig`: $fleex-hygiene.
