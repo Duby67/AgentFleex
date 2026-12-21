@@ -6,6 +6,11 @@
 AgentFleex helps Codex navigate code and maintain repository rules, skills,
 documentation, checks, and release workflows.
 
+[![Latest release][release-badge]](https://github.com/Duby67/AgentFleex/releases/latest)
+[![CI status][ci-badge]](https://github.com/Duby67/AgentFleex/actions/workflows/ci.yml)
+[![Codex for Windows and Linux][platform-badge]](#installation)
+[![MITNC-1.0 license][license-badge]](LICENSE)
+
 ## Installation
 
 AgentFleex supports Codex on Windows and Linux.
@@ -84,3 +89,8 @@ contributing or security guides.
 - Skills: [specification](https://agentskills.io/specification),
   [best practices](https://agentskills.io/skill-creation/best-practices),
   [OpenAI examples](https://github.com/openai/skills)
+
+[release-badge]: https://img.shields.io/github/v/release/Duby67/AgentFleex?style=flat-square&label=release&color=2563eb
+[ci-badge]: https://img.shields.io/github/actions/workflow/status/Duby67/AgentFleex/ci.yml?style=flat-square&label=CI
+[platform-badge]: https://img.shields.io/badge/Codex-Windows%20%2F%20Linux-0f766e?style=flat-square
+[license-badge]: https://img.shields.io/badge/license-MITNC--1.0-7c3aed?style=flat-square
