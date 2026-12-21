@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `fleex-repo` reviews root and nested `AGENTS.md` files with `fleex-agents`. Reviews stay
+  read-only. Requested cleanup applies verified changes within scope without per-file approval.
+
 - `fleex-agents` removes routine advice and instructions for verified retired tools when
   shortening `AGENTS.md`. It skips rules already enforced by tools unless they affect an
   earlier decision.

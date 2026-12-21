@@ -1,6 +1,6 @@
 ---
 name: fleex-repo
-description: Explicit repository setup, modernization and cleanup reviews, GitHub setup, and release maintenance.
+description: Explicit repository setup, modernization, cleanup, GitHub setup, and release maintenance.
 ---
 
 # Repository
@@ -8,8 +8,11 @@ description: Explicit repository setup, modernization and cleanup reviews, GitHu
 Run only when the user explicitly names or selects `fleex-repo`.
 
 - **Repository setup or bootstrap:** start with the audit below.
-- **Modernization:** follow the [read-only local review](references/modernize.md).
-- **Obsolete files only:** follow the [local cleanup guide](references/cleanup.md).
+- **Modernization:** follow the [local review](references/modernize.md).
+- **Agent instructions only:** use $fleex-agents on the requested `AGENTS.md` files.
+  Keep reviews read-only. For cleanup, respect [local scope](references/cleanup.md#set-scope)
+  and apply the edits directly.
+- **Local cleanup:** follow the [local cleanup guide](references/cleanup.md).
 - **GitHub setup or refresh:** audit the requested workflows and use the [GitHub guide](references/github.md).
 - **Release maintenance:** follow the [release guide](references/release.md).
 - **One area or runtime performance:** keep the narrower scope and defer to its owner.
@@ -64,13 +67,14 @@ command with the release mechanism and configure its invocation with $fleex-hygi
 The root keeps only files a tool requires there: `README.md`, `LICENSE`, `AGENTS.md`,
 `.gitignore`, `.gitattributes`, `.editorconfig`, `.pre-commit-config.yaml`, and package manifests.
 Human docs, including `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, and `TODO.md`, live in
-`docs/`; GitHub-only files in `.github/`. Move an existing file only with the user's consent, and
-update every link to it in the same change.
+`docs/`; GitHub-only files in `.github/`. Move files only within the requested scope and
+update affected links in the same change.
 
 ## Apply
 
-- Show the plan (files to add or move, settings to change) and apply it after the user agrees.
-- Use `assets/` or the agreed bootstrap source. Fill placeholders with verified values,
+- For setup, show the plan and apply it after agreement. For requested cleanup, follow the
+  [local cleanup rules](references/cleanup.md#apply) without per-file approval.
+- For setup, use `assets/` or the agreed bootstrap source. Fill placeholders with verified values,
   adapt templates to project conventions, and merge with existing files or report differences.
   Preserve unrelated configuration and settings.
 - Run each `gh` command that changes GitHub settings only after the user confirms it.

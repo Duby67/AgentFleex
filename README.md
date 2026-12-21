@@ -46,7 +46,7 @@ Invoke the repository setup skill with `$fleex-repo`.
 | [fleex-hygiene](./skills/fleex-hygiene/SKILL.md) | Diagnose and fix lint, formatting, and type-check failures | automatic, on request or before a commit or PR |
 | [fleex-index](./skills/fleex-index/SKILL.md) | A dependency-free navigation script: map, outline, show, find, refs | automatic |
 | [fleex-context](./skills/fleex-context/SKILL.md) | Compact local handoff between sessions in one Git worktree | automatic, on request |
-| [fleex-repo](./skills/fleex-repo/SKILL.md) | Local modernization and cleanup reviews, GitHub setup, and release workflows | explicit |
+| [fleex-repo](./skills/fleex-repo/SKILL.md) | Repository review and cleanup, GitHub setup, and release workflows | explicit |
 
 Use the project's configured checks at the pre-commit and CI checkpoints.
 
@@ -54,8 +54,14 @@ For setup or modernization, tell `$fleex-repo` what you want to configure and op
 it a local template directory. It reviews the repository first and proposes templates for
 confirmed gaps in the requested workflows.
 
-For a local cleanup audit, invoke `fleex-repo` with `cleanup` (for example,
-`$fleex-repo cleanup` in Codex). It proposes changes without applying them.
+For a read-only review, ask “Use `$fleex-repo` to review the repository's `AGENTS.md` files.”
+To apply edits, ask “Use `$fleex-repo` to clean up the `AGENTS.md` files.” Codex groups
+project-specific instructions under Rules, Development, and Architecture where useful.
+Nested exceptions stay local.
+
+For broader cleanup, name the paths to clean. Codex removes verified obsolete tracked files
+and updates affected references without asking about each path. It leaves uncertain files
+and existing user edits alone.
 
 For a broader review, say: “Use `$fleex-repo` to review this legacy repository and propose a
 modernization plan.” It reviews obsolete files, duplicated skills, editor settings, and developer

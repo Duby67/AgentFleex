@@ -1,20 +1,25 @@
 ---
 name: fleex-agents
-description: Create, edit, or shorten AGENTS.md. Keep only rules that change Codex’s decisions in this project.
+description: Review, create, or shorten AGENTS.md. Keep only rules that change Codex’s decisions in this project.
 ---
 
 # AGENTS.md
 
-What would Codex do differently without this line? Keep project constraints, required commands,
-and meaningful exceptions with their exact triggers. Drop “Run tests carefully” but keep
-“Use `uv run --locked` even for a single test.”
+For a review, explain the proposed cuts without editing. For cleanup, edit only the requested
+`AGENTS.md` files. Check inherited rules and keep overrides in their original scope.
 
-When asked to shorten, edit only `AGENTS.md` directly. Delete duplicates, generic advice,
-reminders of built-in behavior, skill lists, one-off requests, and obvious repository facts.
-Omit rules already enforced by configuration or tools unless Codex needs them to make a
-decision before the check runs.
-Replace repeated procedures with a trigger and a verified link to the current source.
+For each instruction, name the project-specific mistake its absence would cause. If none,
+delete it. Remove generic advice, routine agent behavior, obvious repository facts, skill
+inventories, one-off requests, and duplicates. Do not rewrite boilerplate more concisely.
 
-Remove obsolete rules when a completed migration or active replacement confirms retirement.
-Check relevant consumers, including CI and deployment. Keep uncertain rules and report why.
-Flag contradictions.
+- Strip generic wording from mixed rules. “Read the code carefully and run all checks before
+  a PR” becomes “Run all checks before a PR.” Keep exact commands, triggers, and exceptions.
+- Drop rules enforced by tools unless they affect an earlier decision, such as selecting
+  `uv run --locked`. Replace repeated procedures with a trigger and a verified link.
+- Retire old workarounds after verifying the replacement covers the original failure.
+  Check relevant consumers such as CI and deployment. Keep uncertain project constraints,
+  explain the uncertainty, and flag contradictions.
+
+Use the project's language. Group what survives under **Rules** for hard constraints,
+**Development** for workflows, and **Architecture** for boundaries the tree cannot explain.
+Omit empty sections. Never invent rules to fill them.
