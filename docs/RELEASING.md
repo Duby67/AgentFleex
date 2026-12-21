@@ -1,7 +1,7 @@
 # Releasing AgentFleex
 
 Versions follow [Semantic Versioning](https://semver.org/). While the version is `0.x`, the minor
-number marks changed or removed behavior of skills and hooks, and the patch number marks fixes and
+number marks changed or removed behavior of skills, and the patch number marks fixes and
 additions. Installed plugins update only when the version is raised. `develop` has no version of
 its own; it carries the last released one until a release raises it.
 
@@ -14,11 +14,11 @@ Every merge into `main` is a release:
 
 1. Create a task branch from `develop` following the [branch workflow](CONTRIBUTING.md#branches).
    Raise `project.version` in `pyproject.toml` above the latest tag, then run `uv lock` and the
-   sync command to update both plugin manifests:
+   sync command to update the Codex plugin manifest:
 
    ```bash
    uv run --locked python skills/fleex-repo/scripts/release.py \
-     --manifest .claude-plugin/plugin.json --manifest .codex-plugin/plugin.json sync
+     --manifest .codex-plugin/plugin.json sync
    ```
 
 2. Review `## Unreleased` for user-visible changes only. This section becomes the published
@@ -28,8 +28,8 @@ Every merge into `main` is a release:
    into `develop`. Squash-merge it after checks pass.
 4. Open a release pull request from `develop` into `main`. CI checks the source branch.
    The [release script](../skills/fleex-repo/scripts/release.py) checks that the version is above
-   the latest tag, both manifests match, the new version has notes, and no entries remain
-   under `## Unreleased`.
+   the latest tag, the Codex manifest matches the project version, the new version has notes,
+   and no entries remain under `## Unreleased`.
 5. Merge with **Create a merge commit**. Squash and rebase merges rewrite the commits, so `main` and
    `develop` diverge.
 6. On the push to `main`, CI reruns the release script's checks, then creates the tag and publishes

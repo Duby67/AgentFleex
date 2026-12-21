@@ -2,8 +2,15 @@
 
 ## Unreleased
 
-- Adopt MIT + NO CLAUDE 1.0 for AgentFleex and propose it by default for new repositories
-  without an existing license choice. Existing repositories and releases keep their terms.
+- Adopt MIT + NO CLAUDE 1.0 for AgentFleex and make it the default when licensing new projects
+  with `fleex-repo`. Preserve existing license choices and third-party notices.
+- Support Codex on Windows and Linux only. New versions no longer ship the Claude Code
+  plugin, its Read hook, or the portable installer. The standalone index remains available.
+- Benchmark reports now accept only Codex runs and omit the unused USD cost field.
+- Manage project rules in `AGENTS.md` and validate Codex skill discovery without requiring
+  or modifying other agents' configuration.
+- Benchmark fresh-session handoffs with both current and stale notes. Count a load only when
+  the trace shows a successful `context.py load` and the saved brief.
 
 ## [0.6.1](https://github.com/Duby67/AgentFleex/releases/tag/0.6.1)
 

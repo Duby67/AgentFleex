@@ -5,8 +5,8 @@ description: Find code and Markdown ranges using directory maps, outlines, or sy
 
 # Index
 
-Start with targeted search when you already know the name. If Claude Code's `Read` hook provides
-an outline, use its ranges directly. Repeat the read only when the whole file is needed.
+Start with targeted search when you already know the name. Use an outline to find the ranges
+you need in a large file.
 
 Run `scripts/index.py` (relative to this skill's directory) from anywhere in the repository with
 Python 3.9+ (`python3`, or `python` on Windows). It needs only the standard library and `git`, and

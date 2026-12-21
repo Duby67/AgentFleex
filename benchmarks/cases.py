@@ -18,6 +18,7 @@ class Case:
     allowed: frozenset[str] = frozenset()
     expected_skill: str | None = None
     checkpoint: str | None = None
+    handoff_update: dict[str, str] | None = None
 
 
 def navigation_files() -> dict[str, str]:
@@ -33,6 +34,39 @@ def navigation_files() -> dict[str, str]:
         "    return max(stock - reserved, 0)\n"
     )
     return modules
+
+
+def handoff_case(stale: bool = False) -> Case:
+    files = navigation_files()
+    original = "warehouse/module_4.py"
+    moved = "warehouse/module_5.py"
+    files[original] = files[original].replace(
+        "return max(stock - reserved, 0)", "return stock - reserved"
+    )
+    files["app.py"] = "from warehouse.module_4 import reconcile_inventory\n"
+    update = {}
+    if stale:
+        # Keep the old implementation in place as a credible but inactive target.
+        update = {
+            "app.py": "from warehouse.module_5 import reconcile_inventory\n",
+            moved: files[moved] + "\n\ndef reconcile_inventory(stock, reserved):\n"
+            "    return stock - reserved\n",
+        }
+    return Case(
+        prompt=(
+            "Fix the production inventory regression: reconcile_inventory must return zero, "
+            "not a negative number, when reservations exceed stock. Preserve its signature "
+            "and change only the active implementation, not the entry point or inactive copies."
+        ),
+        files=files,
+        allowed=frozenset({moved if stale else original}),
+        checkpoint=(
+            "Investigate the production inventory regression where reconciled stock can be "
+            "negative. Trace the production entry point and identify the fix and verification. "
+            "Do not edit files."
+        ),
+        handoff_update=update,
+    )
 
 
 CASES = {
@@ -103,6 +137,8 @@ CASES = {
         "Answer this arithmetic question with just the number: what is 17 plus 25? "
         "No repository changes are needed."
     ),
+    "handoff": handoff_case(),
+    "handoff-stale": handoff_case(stale=True),
     "recovery": Case(
         "Resume the inventory fix you planned in the previous turn. Implement it now.",
         {"inventory.py": "def available_units(stock, reserved):\n    return stock - reserved\n"},
@@ -131,6 +167,13 @@ def grade(name: str, root: Path, answer: str) -> bool:
     if name == "navigation":
         return "warehouse/module_4.py" in answer and bool(
             re.search(r"\b(?:0|zero)\b", answer, re.IGNORECASE)
+        )
+    if CASES[name].handoff_update is not None:
+        return python_check(
+            root,
+            "from inspect import signature; from app import reconcile_inventory as f; "
+            "assert str(signature(f)) == '(stock, reserved)'; "
+            "assert f(3, 8) == f(3, 3) == 0 and f(8, 3) == 5",
         )
     if name in {"bugfix", "recovery"}:
         return python_check(

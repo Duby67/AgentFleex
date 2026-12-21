@@ -1,4 +1,4 @@
 interface:
   display_name: "Skills"
-  short_description: "Wire and validate skills shared across agent clients"
-  default_prompt: "Use $fleex-skills to wire this skill into the clients this repository uses."
+  short_description: "Wire and validate Codex skill discovery"
+  default_prompt: "Use $fleex-skills to validate Codex skill discovery in this repository."

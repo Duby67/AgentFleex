@@ -26,9 +26,11 @@ gaps. Audit even an empty directory or a Git repository without a first commit.
 
 ## License
 
-When a new project needs a license and the owner has not chosen one, propose
-[MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE)
-as the default. It restricts use by excluded parties; it is not standard MIT. Use it only after
-the owner agrees. Copy the pinned text with the verified copyright notice and use
-`LicenseRef-MITNC-1.0` where custom license identifiers are accepted. Keep existing licenses
-and third-party notices unchanged.
+When authorized to add a license to a new project, use the owner's choice or default to
+[MIT + NO CLAUDE 1.0](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE).
+Explain that MITNC excludes Anthropic and other parties defined in Section 2 and requires
+redistributors to preserve that exclusion.
+
+Copy the pinned text to `LICENSE`, replacing only the copyright line with the project's
+verified year and holder. Ask for missing details. Use `LicenseRef-MITNC-1.0` where custom
+identifiers are accepted. Never label MITNC as MIT. Preserve third-party notices.
