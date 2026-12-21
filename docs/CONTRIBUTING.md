@@ -7,10 +7,9 @@ described in [SECURITY.md](SECURITY.md), never in a public issue.
 
 ## Setup
 
-Develop AgentFleex on Linux. The plugin supports Codex on Windows and Linux.
-The repository root is the plugin root. Skills
-live in `skills/`, tests in `tests/`, and manifests in `.codex-plugin/plugin.json` (plugin) and
-`.agents/plugins/marketplace.json` (marketplace).
+Develop AgentFleex on Linux. The plugin supports Codex on Windows and Linux. In this repository,
+skills live in `skills/`, tests in `tests/`, and benchmarks in `benchmarks/`. The manifests are
+`.codex-plugin/plugin.json` (plugin) and `.agents/plugins/marketplace.json` (marketplace).
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run `uv sync --locked`
 to create the ignored `.venv` from `pyproject.toml` and `uv.lock`, and install the commit hook once
@@ -61,6 +60,8 @@ selects `fleex-context` without naming it. Only `fleex-repo` requires explicit i
 
 - One change per pull request into `develop`, with a title stating the change; it is merged with
   **Squash and merge**, so the title becomes the commit on `develop`.
+- For a new feature, explain what repeated work or context it removes and why the
+  maintenance cost is worth it.
 - The checks pass after the last commit.
 - Note only user-visible changes under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) as the solved
   problem and resulting behavior.
