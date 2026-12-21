@@ -1,14 +1,14 @@
 {
-  "description": "AgentFleex: an outline before the first whole read of a long file",
   "hooks": {
-    "PreToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Read",
+        "matcher": "^startup$",
         "hooks": [
           {
             "type": "command",
-            "command": "\"$(command -v python3 || command -v python)\" \"${CLAUDE_PLUGIN_ROOT}/hooks/agentfleex.py\" read",
-            "timeout": 30
+            "command": "python3 -I -B -S \"$PLUGIN_ROOT/skills/fleex-context/scripts/session_start.py\"",
+            "commandWindows": "python -I -B -S -c \"import os,runpy; runpy.run_path(os.environ['PLUGIN_ROOT']+'/skills/fleex-context/scripts/session_start.py',run_name='__main__')\"",
+            "timeout": 5
           }
         ]
       }

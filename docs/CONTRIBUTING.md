@@ -7,26 +7,33 @@ described in [SECURITY.md](SECURITY.md), never in a public issue.
 
 ## Setup
 
-The repository root is the plugin root; skills live in `skills/`, hooks in `hooks/`, tests in
-`tests/`. Manifests: `.claude-plugin/` and `.codex-plugin/` (plugin),
-`.claude-plugin/marketplace.json` and `.agents/plugins/marketplace.json` (marketplaces).
+Develop AgentFleex on Linux. The plugin supports Codex on Windows and Linux. In this repository,
+skills live in `skills/`, tests in `tests/`, and benchmarks in `benchmarks/`. The manifests are
+`.codex-plugin/plugin.json` (plugin) and `.agents/plugins/marketplace.json` (marketplace).
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run `uv sync --locked`
 to create the ignored `.venv` from `pyproject.toml` and `uv.lock`, and install the commit hook once
 with `uv run --locked pre-commit install`. Use `uv add --dev` for development dependencies and
 `uv run --locked` for Python commands.
 
-To try skill changes, start Claude Code with `claude --plugin-dir .`; in Codex, reinstall the
-plugin from the local marketplace.
+To try skill changes, install from this checkout instead of the remote marketplace:
+
+```bash
+codex plugin marketplace add .
+codex plugin add agentfleex@agentfleex
+```
+
+Use a separate Codex profile if the remote marketplace is already installed. In a fresh
+session, check that the skills are listed. Ask “Show the saved context” to check that Codex
+selects `fleex-context` without naming it. Only `fleex-repo` requires explicit invocation.
 
 ## Checks
 
-- Tests: `uv run --locked python -m unittest discover -s tests`. CI runs them on Linux, macOS, and
-  Windows with Python 3.9 and the latest Python. Linux and macOS also run the suite with
-  Universal Ctags on the latest Python.
+- Tests: `uv run --locked python -m unittest discover -s tests`. CI runs them on Linux and
+  Windows with Python 3.9 and the latest Python. The latest Linux entry uses Universal Ctags.
 - Skill validation: `uv run --locked python skills/fleex-skills/scripts/check.py`.
 - Pre-commit: `uv run --locked pre-commit run --all-files`, the hooks in
-  [.pre-commit-config.yaml](../.pre-commit-config.yaml): Ruff, mypy, ShellCheck, markdownlint,
+  [.pre-commit-config.yaml](../.pre-commit-config.yaml): Ruff, mypy, markdownlint,
   yamllint, file hygiene, and the version check.
 
 ## Branches
@@ -46,13 +53,15 @@ plugin from the local marketplace.
   | `test/` | Tests only |
   | `ci/` | CI and release workflows |
   | `chore/` | Dependencies, tooling, and other maintenance |
-  | `claude/`, `codex/` | Branches created by Claude Code or Codex in the cloud |
+  | `codex/` | Branches created by Codex in the cloud |
   | `dependabot/` | Dependency updates created by Dependabot |
 
 ## Pull requests
 
 - One change per pull request into `develop`, with a title stating the change; it is merged with
   **Squash and merge**, so the title becomes the commit on `develop`.
+- For a new feature, explain what repeated work or context it removes and why the
+  maintenance cost is worth it.
 - The checks pass after the last commit.
 - Note only user-visible changes under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) as the solved
   problem and resulting behavior.
@@ -64,4 +73,4 @@ See [Releasing AgentFleex](RELEASING.md).
 
 ## License
 
-Contributions are licensed under the [MIT License](../LICENSE) of the project.
+Contributions are licensed under [MIT + NO CLAUDE 1.0](../LICENSE).

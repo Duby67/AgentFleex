@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+## [0.7.0](https://github.com/Duby67/AgentFleex/releases/tag/0.7.0)
+
+- `fleex-repo` reviews root and nested `AGENTS.md` files with `fleex-agents`. Reviews stay
+  read-only. Requested cleanup applies verified changes within scope without per-file approval.
+
+- `fleex-agents` removes routine advice and instructions for verified retired tools when
+  shortening `AGENTS.md`. It skips rules already enforced by tools unless they affect an
+  earlier decision.
+
+- Ask Codex to save, show, or clear session context without naming the skill.
+
+- Show a saved handoff's title at the start of a new Codex session with the trusted
+  AgentFleex hook. Loading the brief remains explicit.
+
+- Adopt MIT + NO CLAUDE 1.0 for AgentFleex and make it the default when licensing new projects
+  with `fleex-repo`. Preserve existing license choices and third-party notices.
+- Support Codex on Windows and Linux only. New versions no longer ship the Claude Code
+  plugin, its Read hook, or the portable installer. The standalone index remains available.
+- Benchmark reports now accept only Codex runs and omit the unused USD cost field.
+- Manage project rules in `AGENTS.md` and validate Codex skill discovery without requiring
+  or modifying other agents' configuration.
+- Benchmark fresh-session handoffs with both current and stale notes. Count a load only when
+  the trace shows a successful `context.py load` and the saved brief.
+
 ## [0.6.1](https://github.com/Duby67/AgentFleex/releases/tag/0.6.1)
 
 - Fix invalid `fleex-agents` metadata and shorten skill descriptions to reduce selection context.

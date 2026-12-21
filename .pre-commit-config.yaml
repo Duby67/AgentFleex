@@ -28,10 +28,6 @@ repos:
     hooks:
       - id: yamllint
         args: [-c, skills/fleex-hygiene/assets/yamllint.yaml]
-  - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: 745eface02aef23e168a8afb6b5737818efbea95 # frozen: v0.11.0.1
-    hooks:
-      - id: shellcheck
   - repo: local
     hooks:
       - id: plugin-version
@@ -39,7 +35,7 @@ repos:
         language: system
         entry: >-
           uv run --locked python skills/fleex-repo/scripts/release.py
-          --manifest .claude-plugin/plugin.json --manifest .codex-plugin/plugin.json check
+          --manifest .codex-plugin/plugin.json check
         files: >-
-          ^(pyproject\.toml|\.claude-plugin/plugin\.json|\.codex-plugin/plugin\.json|docs/([^/]+/)?CHANGELOG\.md)$
+          ^(pyproject\.toml|\.codex-plugin/plugin\.json|docs/([^/]+/)?CHANGELOG\.md)$
         pass_filenames: false

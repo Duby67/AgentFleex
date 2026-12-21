@@ -1,11 +1,11 @@
 {
   "name": "agentfleex",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Skills for code navigation, agent rules, shared skills, docs, checks, and releases.",
   "author": {
     "name": "Duby67"
   },
   "repository": "https://github.com/Duby67/AgentFleex",
   "skills": "./skills/",
-  "license": "MIT"
+  "license": "LicenseRef-MITNC-1.0"
 }

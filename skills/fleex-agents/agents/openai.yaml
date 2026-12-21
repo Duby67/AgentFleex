@@ -1,4 +1,4 @@
 interface:
   display_name: "AGENTS.md"
-  short_description: "Create and optimize AGENTS.md from the shared rule catalog"
+  short_description: "Keep AGENTS.md focused on project rules"
   default_prompt: "Use $fleex-agents to create or optimize AGENTS.md."
