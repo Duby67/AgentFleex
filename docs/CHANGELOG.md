@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Show a saved handoff's title at the start of a new Codex session with the trusted
+  AgentFleex hook. Loading the brief remains explicit.
+
 - Adopt MIT + NO CLAUDE 1.0 for AgentFleex and make it the default when licensing new projects
   with `fleex-repo`. Preserve existing license choices and third-party notices.
 - Support Codex on Windows and Linux only. New versions no longer ship the Claude Code

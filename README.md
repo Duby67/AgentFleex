@@ -72,9 +72,15 @@ from the same Git worktree. The skill needs Git, a committed HEAD, and Python 3.
 | Load it in the next session | `$fleex-context load` |
 | Remove it | `$fleex-context clear` |
 
-Each worktree has one brief in its local Git metadata, not in the tracked tree. No Git
-ignore rule, hook, or transcript scan is needed. A different branch cannot load the note;
-a different HEAD or dirty worktree requires a targeted review before continuing.
+Codex writes a short title with the brief during the usual save. In the Codex CLI, open
+`/hooks` after installation and review the AgentFleex startup hook. Once trusted, it shows
+the title and `$fleex-context load` automatically on new sessions. It needs `python3` on
+Linux or `python` on Windows. Older notes without a preview get a generic reminder.
+
+The hook reads only local preview metadata in the current Git worktree. It never loads the
+brief or sends it to the model. Resume and compaction do not trigger it. A different branch
+or detached commit hides the title. Switch back before loading. Review any changes to HEAD
+or the working tree before continuing. Clearing the handoff also removes its preview.
 
 ## Layout for repositories configured by AgentFleex
 

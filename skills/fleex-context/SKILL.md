@@ -16,6 +16,9 @@ when it has one; otherwise use an available Python interpreter. Do not install d
 ## Save
 
 Use `context.py save` and pass a short Markdown brief on standard input, not as an argument.
+Start the brief with `Label: <topic>`. Write a short, non-sensitive title in the user's
+language (80 printable characters maximum) as part of the same save. Codex can show it at
+startup. Never ask the user to name it or run a separate command to generate it.
 Send UTF-8 input. In PowerShell, use the [native pipe encoding example](references/powershell.md).
 
 Use what is available in the conversation plus targeted checks when needed. Do not scan

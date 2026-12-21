@@ -55,7 +55,15 @@ class PluginTest(unittest.TestCase):
             {"fleex-context", "fleex-repo"},
         )
         self.assertNotIn("hooks", manifest)
-        self.assertFalse((plugin_root / "hooks/hooks.json").exists())
+        hooks = json.loads((plugin_root / "hooks/hooks.json").read_bytes())["hooks"]
+        self.assertEqual(list(hooks), ["SessionStart"])
+        (startup,) = hooks["SessionStart"]
+        self.assertEqual(startup["matcher"], "^startup$")
+        (handler,) = startup["hooks"]
+        self.assertEqual(handler["type"], "command")
+        for key in ("command", "commandWindows"):
+            self.assertIn("PLUGIN_ROOT", handler[key])
+            self.assertTrue(handler[key].endswith(" startup"))
 
 
 class BudgetTest(unittest.TestCase):
