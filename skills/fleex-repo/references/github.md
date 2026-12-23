@@ -29,12 +29,12 @@ Templates are in `../assets/github/`. Obtain the repository name and visibility 
 
 ## Default branch workflow
 
-Keep existing branch names, PR targets, and merge rules confirmed by the project. A repository
-that works directly from `main` does not need `develop` just to match a template. If only task
-naming is missing, propose `<type>/<kebab-description>` (for example, `fix/update-installer`)
-without changing the existing branch flow.
+Preserve established branch names, PR targets, and merge rules. If the project
+works directly on `main`, keep that workflow. If only task naming is missing, propose
+`<type>/<kebab-description>` (for example, `fix/update-installer`) without changing
+the branch flow.
 
-For projects without an established branch flow that choose these defaults, use `develop` as
+If no branch flow exists and the project accepts these defaults, use `develop` as
 the working branch. Start changes on task branches from `develop` and squash their PRs there.
 If the project needs a separate production or release branch, propose `main` for it, with
 a merge commit from `develop` and the agreed publish or deployment steps after merge.

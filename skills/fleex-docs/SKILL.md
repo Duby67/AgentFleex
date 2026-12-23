@@ -5,10 +5,10 @@ description: Write or edit human-facing Markdown, including README and TODO, usi
 
 # Docs
 
-1. **Identify the reader and their goal.** Infer both from the request and surrounding text.
-   Separate what this reader already knows from what they need to understand or do next.
-2. **Verify the content.** Use the smallest source that proves the claim: code, tests,
-   configuration, or workflows. A backlog is not evidence that behavior exists.
+1. **Identify the reader's goal.** Infer what they already know and what they need next
+   from the request and surrounding text.
+2. **Verify claims** against the smallest relevant source in code, tests, configuration,
+   or workflows. A backlog cannot prove a feature exists.
 3. **Draft around the result or next action.** Remove repeated setup, generic praise, and
    summaries that add nothing. Replace vague claims with a concrete effect only if the
    evidence supports it. Leave clear sentences alone and keep the project's terms.
@@ -21,12 +21,12 @@ description: Write or edit human-facing Markdown, including README and TODO, usi
 Update each fact in its canonical document and revise affected links or summaries. Keep
 enough local context for the reader's task. Document stable behavior and leave rapidly changing
 internals to code and tests. Remove migration-only instructions once the cutover is confirmed.
-If the text exposes a defect in code or
-configuration, report it and fix it only within scope. Do not copy secrets or real identifiers
-from private examples, keep historical drafts, or change code to match the prose.
+Report code or configuration defects and fix them only within scope.
+Do not copy secrets or real identifiers from private examples, keep historical drafts,
+or change code to match the prose.
 
-Use the project's documented language, the existing document's language, or the user's
-language for a new document, in that order. For `TODO.md`, use the
+Follow the project's language policy. Otherwise preserve the document's language or
+use the user's language for a new document. For `TODO.md`, use the
 [backlog guide](references/todo.md).
 
 ## Changelog and release notes

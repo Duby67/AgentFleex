@@ -1,6 +1,6 @@
 # Setting up style tooling
 
-Apply a setup only after the user agrees to it. Reformatting a whole repository is a separate change.
+Get agreement before setup. Reformatting a whole repository is a separate change.
 
 ## Python environment
 
@@ -12,7 +12,7 @@ environment manager unless the user requests migration.
 
 ## pre-commit
 
-For projects adopting pre-commit, start with their existing config or the basic file checks in
+When adopting pre-commit, start with the project's pre-commit config or the basic file checks in
 `../assets/pre-commit-config.yaml`. Add project-specific checks when they catch meaningful issues
 the existing checks miss. Keep hooks fast, pin revisions, and avoid checking the same rule twice.
 Contributors install the hook once with

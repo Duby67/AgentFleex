@@ -5,13 +5,12 @@ description: Find code and Markdown ranges using directory maps, outlines, or sy
 
 # Index
 
-Start with targeted search when you already know the name. Use an outline to find the ranges
-you need in a large file.
+Search directly for known names. Use outlines to locate ranges in large files.
 
-Run `scripts/index.py` (relative to this skill's directory) from anywhere in the repository with
-Python 3.9+ (`python3`, or `python` on Windows). It needs only the standard library and `git`, and
-reads tracked and untracked, non-ignored files. Path arguments are relative to the current
-directory; output paths are relative to the repository root.
+Run this skill's `scripts/index.py` anywhere in the repository with Python 3.9+
+(`python3`, or `python` on Windows). It requires only the standard library and `git`.
+It reads tracked and untracked files, excluding ignored files. Input paths start at
+the current directory, output paths at the repository root.
 
 - `map [path] [--depth N]`: files and line counts per directory; start here in an unfamiliar
   repository.
@@ -32,9 +31,9 @@ the line gives for their system.
 
 ## Accuracy
 
-Code symbols come from Universal Ctags when it is installed, otherwise from per-language line
-patterns. The first output line identifies the parser. Use `--backend ctags` to require Universal
-Ctags or `--backend patterns` to skip it. Markdown, TOML, and YAML use their own parsers. Treat
+The first line names the parser. Code uses Universal Ctags when available and
+language-specific line patterns otherwise. Require Ctags with `--backend ctags` or
+skip it with `--backend patterns`. Markdown, TOML, and YAML have dedicated parsers. Treat
 code ranges as hints. Verify empty or surprising results with a bounded search and read.
 `refs` matches text, including comments and strings, and misses aliased imports. Use an LSP
 or language tools for type-aware references.

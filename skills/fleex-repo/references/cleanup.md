@@ -1,7 +1,7 @@
 # Local repository cleanup
 
-Keep a review read-only. A request to clean up authorizes scoped changes without a second
-approval for each path. For instructions alone, use $fleex-agents and stay within the
+Reviews are read-only. Requested cleanup authorizes scoped changes without per-path
+approval. For instructions alone, use $fleex-agents and stay within the
 requested `AGENTS.md` files.
 
 ## Set scope
