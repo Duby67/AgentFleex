@@ -24,24 +24,26 @@ codex plugin add agentfleex@agentfleex
 
 | Skill | Use it to |
 | --- | --- |
-| [fleex-agents](skills/fleex-agents/SKILL.md) | Review or shorten `AGENTS.md`. |
-| [fleex-skills](skills/fleex-skills/SKILL.md) | Wire and validate Codex skill discovery. |
+| [fleex-agents](skills/fleex-agents/SKILL.md) | Review, create, or shorten `AGENTS.md`. |
+| [fleex-skills](skills/fleex-skills/SKILL.md) | Configure and verify Codex skill discovery. |
 | [fleex-docs](skills/fleex-docs/SKILL.md) | Write and edit human-facing docs. |
 | [fleex-hygiene](skills/fleex-hygiene/SKILL.md) | Diagnose lint, formatting, and type-check failures. |
 | [fleex-index](skills/fleex-index/SKILL.md) | Find files and symbols without reading whole files. |
 | [fleex-context](skills/fleex-context/SKILL.md) | Save, load, or clear a local handoff on request. |
-| [fleex-repo](skills/fleex-repo/SKILL.md) | Set up, review, or clean up a repository. Invoke it explicitly. |
+| [fleex-repo](skills/fleex-repo/SKILL.md) | Set up, review, or clean up a repository. |
 
-Ask “Use `$fleex-repo` to review this repository for obsolete files” for findings without edits.
-Ask “Use `$fleex-repo` to clean up these paths” to remove confirmed obsolete tracked files and
-update references without approving each path. The skill leaves uncertain files and existing user
-edits alone. To configure a workflow, tell it what to set up and optionally give it a template
-directory.
+To use `$fleex-repo`, name it explicitly in your request.
+
+- **Review** — “Use `$fleex-repo` to find obsolete files.” Codex reports findings without edits.
+- **Cleanup** — “Use `$fleex-repo` to clean up these paths.” Codex removes confirmed obsolete
+  tracked files and updates references without asking about each path. It leaves uncertain
+  files and existing user edits alone.
+- **Setup** — Tell `$fleex-repo` which workflow to configure. You can supply a template directory.
 
 ## Session handoff
 
-The skill supports exactly three actions. Ask Codex in your own words or use a command.
-Use the same Git worktree across sessions. You need Git, a committed HEAD, and Python 3.9+.
+To continue in a new session, use the same Git worktree. You need Git, at least one commit,
+and Python 3.9 or later.
 
 | Example request | Explicit command |
 | --- | --- |
@@ -49,19 +51,20 @@ Use the same Git worktree across sessions. You need Git, a committed HEAD, and P
 | Show me the saved context. | `$fleex-context load` |
 | Clear the saved context. | `$fleex-context clear` |
 
-Codex writes a short title with the brief during the usual save. In the Codex CLI, open
-`/hooks` after installation and review the AgentFleex startup hook. Once trusted, it shows
-the title and `$fleex-context load` automatically on new sessions. It needs `python3` on
-Linux or `python` on Windows. Older notes without a preview get a generic reminder.
+Each worktree has one local handoff. Saving replaces it on the same branch or, with a
+detached HEAD, at the same commit. Switch back to the original branch or detached commit
+before loading. Review changes to HEAD or the working tree before continuing.
 
-Git keeps each worktree's handoff and preview in its own metadata directory, outside tracked
-files. They stay local when you commit or push. Sandboxes may require permission to save or
-clear them.
+The brief and its title stay in local Git metadata and never travel with a push. Your
+sandbox may require permission to save or clear them. Clearing removes both.
 
-The hook reads only local preview metadata in the current Git worktree. It never loads the
-brief or sends it to the model. Resume and compaction do not trigger it. A different branch
-or detached commit hides the title. Switch back before loading. Review any changes to HEAD
-or the working tree before continuing. Clearing the handoff also removes its preview.
+### Startup reminder
+
+Open `/hooks` in the Codex CLI to review and trust the AgentFleex startup hook. It needs
+`python3` on Linux or `python` on Windows. At startup it reads only the local preview and
+shows the title and `$fleex-context load`. A different branch or detached commit hides
+the title. Older notes without a preview get a generic reminder. The hook never sends
+the brief to the model. Resume and compaction do not trigger it.
 
 ## Project layout
 

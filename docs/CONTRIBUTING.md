@@ -11,10 +11,15 @@ Develop AgentFleex on Linux. The plugin supports Codex on Windows and Linux. In 
 skills live in `skills/`, tests in `tests/`, and benchmarks in `benchmarks/`. The manifests are
 `.codex-plugin/plugin.json` (plugin) and `.agents/plugins/marketplace.json` (marketplace).
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run `uv sync --locked`
-to create the ignored `.venv` from `pyproject.toml` and `uv.lock`, and install the commit hook once
-with `uv run --locked pre-commit install`. Use `uv add --dev` for development dependencies and
-`uv run --locked` for Python commands.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then create the local
+`.venv` from the lockfile and install the commit hook once per checkout.
+
+```bash
+uv sync --locked
+uv run --locked pre-commit install
+```
+
+Use `uv add --dev` for development dependencies and `uv run --locked` for Python commands.
 
 To try skill changes, install from this checkout instead of the remote marketplace:
 
@@ -58,13 +63,13 @@ selects `fleex-context` without naming it. Only `fleex-repo` requires explicit i
 
 ## Pull requests
 
-- One change per pull request into `develop`, with a title stating the change; it is merged with
-  **Squash and merge**, so the title becomes the commit on `develop`.
+- Submit one change per pull request into `develop`. Choose a descriptive title because
+  **Squash and merge** uses it as the commit message.
 - For a new feature, explain what repeated work or context it removes and why the
   maintenance cost is worth it.
-- The checks pass after the last commit.
-- Note only user-visible changes under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md) as the solved
-  problem and resulting behavior.
+- Verify that all [checks](#checks) pass on the final commit.
+- Record only user-visible changes under [Unreleased](CHANGELOG.md#unreleased).
+  Describe the problem and the resulting behavior.
 - Write documentation in English.
 
 ## Releases

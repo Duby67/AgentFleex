@@ -7,25 +7,24 @@ description: Explicit repository setup, modernization, cleanup, GitHub setup, an
 
 Run only when the user explicitly names or selects `fleex-repo`.
 
-- **Repository setup or bootstrap:** start with the audit below.
+- **Setup or bootstrap:** start with the audit below.
 - **Modernization:** follow the [local review](references/modernize.md).
 - **Agent instructions only:** use $fleex-agents on the requested `AGENTS.md` files.
   Keep reviews read-only. For cleanup, respect [local scope](references/cleanup.md#set-scope)
   and apply the edits directly.
-- **Local cleanup:** follow the [local cleanup guide](references/cleanup.md).
+- **Local cleanup:** follow the [cleanup guide](references/cleanup.md).
 - **GitHub setup or refresh:** audit the requested workflows and use the [GitHub guide](references/github.md).
 - **Release maintenance:** follow the [release guide](references/release.md).
 - **One area or runtime performance:** keep the narrower scope and defer to its owner.
 
-For any audit of a local checkout, read and surface applicable
+For local audits, read and report applicable
 [recorded decisions](references/decisions.md). Use the [bootstrap guide](references/bootstrap.md)
 for confirmed setup, refresh, or modernization gaps, within the requested scope.
 
 ## Preserve branch and version conventions
 
 - When branches are in scope, check contribution rules, recent PR bases and branch names, and CI
-  or deployment filters.
-  Preserve the default branch, task naming, and release flow independently.
+  or deployment filters. Preserve the default branch, task naming, and release flow independently.
 - Check release docs, tags, manifests, and publishing config when versions are in scope.
   Preserve the project's version scheme, tags, version source, and bump rules.
 - Report conflicting or missing evidence. Use prior decisions only when current evidence supports
@@ -48,7 +47,7 @@ Respect deliberate project conventions and identify settings you could not verif
 - Consider `SECURITY.md` only for public repositories when the request covers public maintenance
   or vulnerability reporting. Consider `CONTRIBUTING.md` only for projects with multiple
   contributors when the request covers collaboration. These requests need not name the files.
-- Configure Dependabot only when the user explicitly asks for Dependabot.
+- Configure Dependabot only on explicit request.
 - Check workflow conventions against the [GitHub guide](references/github.md).
 
 ## Owners

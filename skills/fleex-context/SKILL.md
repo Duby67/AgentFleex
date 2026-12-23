@@ -12,20 +12,20 @@ If the user asks about the current conversation or context window, leave the han
 For conversation history, prefer native resume. Never load or change a handoff just because
 a startup reminder appeared, the context was compacted, or the session is ending.
 
-Run the bundled `scripts/context.py` from the target worktree with Python 3.9 or later.
-Resolve the script relative to this skill. Use the project's configured Python invocation
-when it has one; otherwise use an available Python interpreter. Do not install dependencies.
+Run this skill's `scripts/context.py` from the target worktree with Python 3.9+.
+Use the project's Python command if configured, otherwise an available interpreter.
+Do not install dependencies.
 
 ## Save
 
-Use `context.py save` and pass a short Markdown brief on standard input, not as an argument.
-Start the brief with `Label: <topic>`. Write a short, non-sensitive title in the user's
-language (80 printable characters maximum) as part of the same save. Codex can show it at
-startup. Never ask the user to name it or run a separate command to generate it.
-Send UTF-8 input. In PowerShell, use the [native pipe encoding example](references/powershell.md).
+Send a short Markdown brief to `context.py save` as UTF-8 stdin, never as an argument.
+Start with `Label: <topic>`. Write a non-sensitive title in the user's language
+(up to 80 printable characters) for the startup reminder. Never prompt for a title
+or run a separate command to generate it.
+In PowerShell, use the [native pipe encoding example](references/powershell.md).
 
-Use what is available in the conversation plus targeted checks when needed. Do not scan
-transcripts, tool logs, or unrelated files. Include only information the next session needs:
+Use the conversation and targeted checks as needed. Do not scan transcripts, tool logs,
+or unrelated files. Include only what the next session needs:
 
 - Current goal and scope, and decisions or constraints not recoverable from project files.
 - Changes worth orienting to, with relative paths instead of copied code or diffs.

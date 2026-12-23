@@ -3,26 +3,27 @@
 Versions follow [Semantic Versioning](https://semver.org/). While the version is `0.x`, the minor
 number marks changed or removed behavior of skills, and the patch number marks fixes and
 additions. Installed plugins update only when the version is raised. `develop` has no version of
-its own; it carries the last released one until a release raises it.
+its own. It keeps the last released version until release preparation begins.
 
 ## Preparing a release
 
 A request to prepare a release or a release PR authorizes a version bump. If the need for a
 bump comes from your own assessment, ask the user before changing the version.
 
-Every merge into `main` is a release:
+Every merge into `main` publishes a release.
 
 1. Create a task branch from `develop` following the [branch workflow](CONTRIBUTING.md#branches).
-   Raise `project.version` in `pyproject.toml` above the latest tag, then run `uv lock` and the
-   sync command to update the Codex plugin manifest:
+   Raise `project.version` in `pyproject.toml` above the latest tag, then update the
+   lockfile and sync the Codex plugin manifest:
 
    ```bash
+   uv lock
    uv run --locked python skills/fleex-repo/scripts/release.py \
      --manifest .codex-plugin/plugin.json sync
    ```
 
-2. Review `## Unreleased` for user-visible changes only. This section becomes the published
-   release notes. Rename it to `## [x.y.z](https://github.com/Duby67/AgentFleex/releases/tag/x.y.z)`
+2. Review [Unreleased](CHANGELOG.md#unreleased) for user-visible changes only. The section becomes the
+   published release notes. Rename it to `## [x.y.z](https://github.com/Duby67/AgentFleex/releases/tag/x.y.z)`
    in the changelog and leave an empty `## Unreleased` above it.
 3. Run the [local checks](CONTRIBUTING.md#checks), then open a pull request from the task branch
    into `develop`. Squash-merge it after checks pass.
