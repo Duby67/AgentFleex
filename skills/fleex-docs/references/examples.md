@@ -1,7 +1,6 @@
 # Editorial examples
 
-These examples show how to improve a document without adding facts. Use them as examples of
-judgment, not templates.
+Adapt these examples to verified facts. Avoid copying them as templates.
 
 ## README: cut what the reader already knows
 
@@ -28,15 +27,13 @@ updating a note at the same detached commit still works.
 
 **After:** The unit tests passed locally. GitHub CI is still running.
 
-This pair assumes these are the actual results. Keep the difference between a check that passed
-and one that has not finished. Do not invent results to make the description more specific.
+Report these results only if verified. Distinguish passed checks from pending ones.
 
 ## How-to: leave a useful sentence alone
 
 **Keep:** Use `clear` to remove the handoff.
 
-In a section about session handoffs, the sentence gives a complete, actionable answer.
-Adding an introduction or changing the wording would not help.
+The handoff section already supplies the context. The sentence gives the complete action.
 
 ## Compare two revisions
 

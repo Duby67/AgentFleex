@@ -1,11 +1,10 @@
 # Releases
 
-Keep the project's established scheme, tag syntax, version source, and release triggers.
-Calendar versions, prefixed tags, or another documented version source are not migration candidates
-just because they differ from the defaults below. Use the project's release tools when they exist.
+Preserve the project's version scheme, tag syntax, version source, and release triggers.
+Use existing release tools. This includes calendar versions and prefixed tags.
 
-The sections below describe an optional default for a project that needs releases but has no
-versioning workflow yet. Projects without releases can stay unversioned.
+Offer the defaults below only to projects that need releases and lack a versioning
+workflow. Projects without releases can stay unversioned.
 
 Document the adopted process in a dedicated project file and link it from `AGENTS.md` for release
 work. A request to prepare a release or release PR can imply a version bump. Ask before bumping

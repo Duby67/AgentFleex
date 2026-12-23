@@ -5,11 +5,11 @@ description: Run or fix configured lint, formatting, and type checks for diagnos
 
 # Hygiene
 
-Use the repository's commands and CI configuration. Run the fastest check that reproduces a
-reported failure, fix its cause, and rerun that check. Before a commit or PR, and after substantial
-changes, run the project's required checks for that milestone. Reuse results for unchanged inputs.
+Follow the repository's commands and CI configuration. Reproduce failures with the fastest
+applicable check, fix the cause, and rerun it. Before a commit or PR and after substantial
+changes, run the checks required at that stage. Reuse results for unchanged inputs.
 
-- Prefer configured pre-commit hooks or task commands when they already run the check.
+- Prefer existing pre-commit hooks or tasks that run the check.
 - Use formatters and safe autofixes. Keep existing rules and report unrelated failures.
 - If the commands are unclear, run `scripts/checks.py` with Python 3.9+ from the repository. It
   lists configured checks and CI commands. Replace `{files}` with relevant changed files.

@@ -5,12 +5,12 @@ description: Review, create, or shorten AGENTS.md. Keep only rules that change C
 
 # AGENTS.md
 
-For a review, explain the proposed cuts without editing. For cleanup, edit only the requested
-`AGENTS.md` files. Check inherited rules and keep overrides in their original scope.
+Review without editing and explain proposed cuts. For cleanup, edit only the requested
+`AGENTS.md` files. Check inherited rules and preserve each override's scope.
 
-For each instruction, name the project-specific mistake its absence would cause. If none,
-delete it. Remove generic advice, routine agent behavior, obvious repository facts, skill
-inventories, one-off requests, and duplicates. Do not rewrite boilerplate more concisely.
+Keep a rule only if you can name the project-specific mistake it prevents.
+Delete generic advice, routine behavior, obvious facts, skill inventories, one-off
+requests, and duplicates instead of shortening them.
 
 - Strip generic wording from mixed rules. “Read the code carefully and run all checks before
   a PR” becomes “Run all checks before a PR.” Keep exact commands, triggers, and exceptions.

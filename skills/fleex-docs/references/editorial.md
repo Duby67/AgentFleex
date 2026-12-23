@@ -1,7 +1,6 @@
 # Editorial guide
 
-Use the smallest section here that solves the writing problem. These are selection rules,
-not mandatory headings or word counts.
+Use only the guidance relevant to the edit. Headings and word counts are optional.
 
 ## Decide what the reader needs
 
@@ -13,9 +12,8 @@ not mandatory headings or word counts.
 | How-to | Prerequisites, exact steps, what success looks like, and exceptions that affect recovery | Background the reader does not need to complete the task |
 | Backlog | The observable problem and what would count as done | Implementation promises and duplicate history |
 
-Assume competence, not knowledge of a project-specific quirk. A newcomer may need the first
-working command, not a definition of Git. A maintainer may already know what a hook is but
-still need to know why it is skipped on Windows. Do not make a procedure impossible to follow
+Assume readers know their tools. Explain project-specific details such as the first
+working command or why a hook skips Windows. Do not make a procedure impossible to follow
 by linking away a necessary prerequisite.
 
 ## Cut the right material

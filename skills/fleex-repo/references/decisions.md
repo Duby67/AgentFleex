@@ -1,8 +1,8 @@
 # Local review decisions
 
-Keep a small record of the user's lasting repository choices, not transcripts, audit dumps, or
-instructions that override the current task. This record serves only explicitly invoked
-repository audits; it is separate from session handoffs.
+Record only lasting repository choices for explicitly invoked audits. Keep them separate
+from session handoffs. Exclude transcripts, audit dumps, and instructions overriding
+the current task.
 
 ## Read and report
 
@@ -25,8 +25,7 @@ repository audits; it is separate from session handoffs.
 
 - Record choices agreed as project defaults during the review. Do not save proposals,
   assumptions, sensitive values, approvals for one-off changes, or choices the user declined to
-  remember. If duration is unclear, surface it as a choice in the approval plan rather than
-  inferring a default.
+  remember. If duration is unclear, ask in the approval plan.
 - In one Markdown entry per decision, include the path or tool, scope (including branch if
   limited), choice, reason, and a condition that would make it worth reconsidering. Keep only the
   latest approved version of each decision; do not append an audit history.
