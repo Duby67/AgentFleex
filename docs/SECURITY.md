@@ -6,24 +6,25 @@ Only the latest release gets security fixes.
 
 ## Reporting a vulnerability
 
-Report privately through GitHub: open the repository's **Security** tab and choose **Report a
-vulnerability**. Do not open a public issue, pull request, or discussion for a vulnerability.
+On GitHub, open the repository’s **Security** tab and choose **Report a vulnerability**.
+Keep vulnerability reports out of public issues, pull requests, and discussions.
 
-Include the affected plugin version, the Codex version and operating system,
-the steps or a minimal repository that reproduces the problem, and its impact. If possible,
-check whether the issue also occurs in the latest release.
+Include the following details in your private report.
+
+- AgentFleex version, Codex version, and operating system
+- Steps to reproduce the problem or a minimal repository
+- Impact and, if you can verify it, whether the latest release is affected
 
 ## Scope
 
-AgentFleex starts other programs from inside your agent session:
+Report unexpected execution of repository code or downloaded tools, command injection
+through file names or configuration, and unauthorized access to local plugin data.
 
-- the index script calls `git` and, when installed, Universal Ctags;
-- the session handoff skill stores its brief and preview in the worktree's local Git metadata.
-  The startup hook runs Python and Git to display a reminder. Keep sensitive data out of
-  titles, which can appear in the Codex UI and event stream.
-- skill scripts call `git` and print check commands without running them; the agent runs the
-  repository's linters and type checkers only when a task or the user asks for them.
+- The index script runs Git and, when available, Universal Ctags.
+- The handoff skill stores the brief and preview in local Git metadata. The startup hook
+  uses Python and Git to display a reminder. Keep sensitive data out of titles because
+  they can appear in the Codex UI and event stream.
+- Skill scripts call Git and print check commands without running them. The agent runs
+  linters and type checkers only when requested by the user or required by the task.
 
-In scope, for example: a script running repository code or a downloaded tool on its own,
-command injection through file names or configuration, and plugin data that another local user can
-read or change. Out of scope: what a linter does once it runs, and the behavior of Codex itself.
+This policy excludes Codex itself and the behavior of linters once they start.
